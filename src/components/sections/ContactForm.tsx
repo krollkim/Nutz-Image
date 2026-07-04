@@ -94,82 +94,102 @@ export default function ContactForm({ mode = 'standalone' }: ContactFormProps) {
           </div>
 
           <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
-            <input
-              type="text"
-              name="name"
-              placeholder="שם מלא"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className="w-full h-12 px-4 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary placeholder:text-muted focus:outline-none focus:border-amber transition-colors"
-            />
+            <div>
+              <label htmlFor="cf-name" className="sr-only">שם מלא</label>
+              <input
+                id="cf-name"
+                type="text"
+                name="name"
+                placeholder="שם מלא"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                className="w-full h-12 px-4 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary placeholder:text-muted focus:border-amber transition-colors"
+              />
+            </div>
 
-            <input
-              type="tel"
-              name="phone"
-              placeholder="טלפון"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-              className="w-full h-12 px-4 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary placeholder:text-muted focus:outline-none focus:border-amber transition-colors"
-            />
+            <div>
+              <label htmlFor="cf-phone" className="sr-only">טלפון</label>
+              <input
+                id="cf-phone"
+                type="tel"
+                name="phone"
+                placeholder="טלפון"
+                value={formData.phone}
+                onChange={handleChange}
+                required
+                className="w-full h-12 px-4 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary placeholder:text-muted focus:border-amber transition-colors"
+              />
+            </div>
 
-            <select
-              name="plan"
-              value={formData.plan}
-              onChange={handleChange}
-              required
-              className="w-full h-12 pr-4 pl-10 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary focus:outline-none focus:border-amber transition-colors appearance-none"
-              style={{
-                backgroundImage:
-                  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239A8868' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")",
-                backgroundRepeat: 'no-repeat',
-                backgroundPosition: 'left 1rem center',
-                backgroundSize: '16px',
-              }}
-            >
-              <option value="">בחר מסלול</option>
-              <option value="powerup-60">Power-Up שעה</option>
-              <option value="powerup-120">Power-Up שעתיים</option>
-              <option value="90-days">תהליך 90 ימים</option>
-              <option value="180-days">תהליך 180 ימים</option>
-              <option value="360-days">תהליך 360 ימים</option>
-            </select>
+            <div>
+              <label htmlFor="cf-plan" className="sr-only">מסלול</label>
+              <select
+                id="cf-plan"
+                name="plan"
+                value={formData.plan}
+                onChange={handleChange}
+                required
+                className="w-full h-12 pr-4 pl-10 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary focus:border-amber transition-colors appearance-none"
+                style={{
+                  backgroundImage:
+                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239A8868' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")",
+                  backgroundRepeat: 'no-repeat',
+                  backgroundPosition: 'left 1rem center',
+                  backgroundSize: '16px',
+                }}
+              >
+                <option value="">בחר מסלול</option>
+                <option value="powerup-60">Power-Up שעה</option>
+                <option value="powerup-120">Power-Up שעתיים</option>
+                <option value="90-days">תהליך 90 ימים</option>
+                <option value="180-days">תהליך 180 ימים</option>
+                <option value="360-days">תהליך 360 ימים</option>
+              </select>
+            </div>
 
-            <select
-              name="experience"
-              value={formData.experience}
-              onChange={handleChange}
-              required
-              className="w-full h-12 pr-4 pl-10 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary focus:outline-none focus:border-amber transition-colors appearance-none"
-              style={{
-                backgroundImage:
-                  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239A8868' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")",
-                backgroundRepeat: 'no-repeat',
-                backgroundPosition: 'left 1rem center',
-                backgroundSize: '16px',
-              }}
-            >
-              <option value="">רמת ניסיון</option>
-              <option value="beginner">מתחיל</option>
-              <option value="up-to-year">מתאמן עד שנה</option>
-              <option value="year-plus">מתאמן שנה+</option>
-              <option value="competitive">מתחרה</option>
-            </select>
+            <div>
+              <label htmlFor="cf-experience" className="sr-only">רמת ניסיון</label>
+              <select
+                id="cf-experience"
+                name="experience"
+                value={formData.experience}
+                onChange={handleChange}
+                required
+                className="w-full h-12 pr-4 pl-10 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary focus:border-amber transition-colors appearance-none"
+                style={{
+                  backgroundImage:
+                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239A8868' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")",
+                  backgroundRepeat: 'no-repeat',
+                  backgroundPosition: 'left 1rem center',
+                  backgroundSize: '16px',
+                }}
+              >
+                <option value="">רמת ניסיון</option>
+                <option value="beginner">מתחיל</option>
+                <option value="up-to-year">מתאמן עד שנה</option>
+                <option value="year-plus">מתאמן שנה+</option>
+                <option value="competitive">מתחרה</option>
+              </select>
+            </div>
 
-            <textarea
-              name="message"
-              placeholder="משהו שחשוב לך שאדע?"
-              value={formData.message}
-              onChange={handleChange}
-              rows={4}
-              className="w-full px-4 py-3 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary placeholder:text-muted focus:outline-none focus:border-amber resize-none transition-colors"
-            />
+            <div>
+              <label htmlFor="cf-message" className="sr-only">הודעה</label>
+              <textarea
+                id="cf-message"
+                name="message"
+                placeholder="משהו שחשוב לך שאדע?"
+                value={formData.message}
+                onChange={handleChange}
+                rows={4}
+                className="w-full px-4 py-3 bg-bg border border-[var(--border-subtle)] rounded-card font-rubik text-right text-text-primary placeholder:text-muted focus:border-amber resize-none transition-colors"
+              />
+            </div>
 
             <Button
               variant="primary"
               size="lg"
-              onClick={() => handleSubmit}
+              type="submit"
               disabled={isLoading}
               className="w-full"
             >

@@ -1,12 +1,22 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Button from '@/components/ui/Button'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  // Close the mobile menu on Escape.
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isMenuOpen])
 
   const navLinks = [
     { label: 'בית', href: '/' },
@@ -57,16 +67,20 @@ export default function Header() {
 
         {/* Mobile Hamburger */}
         <button
-          className="md:hidden text-text-primary"
+          type="button"
+          className="md:hidden text-text-primary text-2xl leading-none"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label={isMenuOpen ? 'סגירת תפריט' : 'פתיחת תפריט'}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
-          ☰
+          <span aria-hidden="true">{isMenuOpen ? '✕' : '☰'}</span>
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <nav className="md:hidden bg-surface p-4 flex flex-col gap-4 font-rubik">
+        <nav id="mobile-menu" className="md:hidden bg-surface p-4 flex flex-col gap-4 font-rubik">
           {navLinks.map((link) => (
             <Link
               key={link.href}

@@ -53,6 +53,29 @@ body {
   box-sizing: border-box;
 }
 
+/* ===== Global keyboard focus ring (gold). :focus-visible = keyboard nav only. ===== */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Keep browser autofill on-brand (Chrome paints filled inputs light by default). */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset;
+  caret-color: var(--color-text);
+  /* Delay autofill's background swap effectively forever. */
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 /* ===== Accessibility widget states (toggled on <html>) ===== */
 
 /* High contrast — boost overall contrast across the whole page */

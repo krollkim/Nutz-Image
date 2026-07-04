@@ -12,6 +12,8 @@ interface ButtonProps {
   children: ReactNode
   className?: string
   disabled?: boolean
+  /** Native button type. Defaults to 'button' to avoid accidental form submits. */
+  type?: 'button' | 'submit' | 'reset'
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
@@ -34,8 +36,9 @@ export default function Button({
   children,
   className = '',
   disabled = false,
+  type = 'button',
 }: ButtonProps) {
-  const baseStyles = 'font-rubik rounded transition-all duration-200 font-medium hover:scale-[1.02]'
+  const baseStyles = 'font-rubik transition-all duration-200 font-medium hover:scale-[1.02]'
   const combinedStyles = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`
 
   if (href) {
@@ -48,6 +51,7 @@ export default function Button({
 
   return (
     <button
+      type={type}
       onClick={onClick}
       disabled={disabled}
       className={`${combinedStyles} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
