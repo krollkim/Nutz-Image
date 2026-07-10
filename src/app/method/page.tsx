@@ -31,7 +31,7 @@ export default function MethodPage() {
       </ScrollReveal>
       <ScrollReveal>
         <CtaSection
-          text="מוכן להתחיל? בואו נמצא לך את המסלול המתאים."
+          text="מוכן להתחיל? בוא נמצא לך את המסלול המתאים."
           buttonText="הגשת מועמדות"
           buttonHref="/contact"
         />

@@ -17,7 +17,7 @@ const CERTIFICATES = [
   { src: '/images/certificates/cert_functional_training.png', width: 532, height: 765, alt: 'תעודת אימון פונקציונלי (בית הספר למקצועות הספורט) של ליאב ברודש' },
   { src: '/images/certificates/cert_fitness_health.png', width: 576, height: 759, alt: 'תעודת מדריך כושר גופני ובריאות של ליאב ברודש' },
   { src: '/images/certificates/cert_lymphatic_cupping.png', width: 577, height: 832, alt: 'תעודת עיסוי לימפטי וכוסות רוח של ליאב ברודש' },
-  { src: '/images/certificates/cert_sportstherapy_deshadow.png', width: 547, height: 775, alt: 'תעודת ספורטתרפיה ועיסוי רפואי בכיר של ליאב ברודש' },
+  { src: '/images/certificates/cert_sportstherapy_deshadow.png', width: 547, height: 775, alt: 'תעודת רפואה אלטרנטיבית ועיסוי רפואי בכיר של ליאב ברודש' },
   { src: '/images/certificates/cert_massage_diploma.png', width: 628, height: 803, alt: 'דיפלומת עיסוי רפואי מוסמך (Moreno World Massage College) של ליאב ברודש' },
   { src: '/images/certificates/cert_massage_therapist_en_deshadow.png', width: 1155, height: 859, alt: 'תעודת Massage Therapist (Moshe Moreno College) של ליאב ברודש' },
   { src: '/images/certificates/certificate1.jpeg', width: 1184, height: 667, alt: 'תעודת השתלמות גמישות למאמנים (Mor PhysioYoga) של ליאב ברודש' },
@@ -78,7 +78,7 @@ export default function About({ mode = 'teaser' }: AboutProps) {
               <div>
                 <h3 className="font-rubik text-xl md:text-2xl font-bold text-gold-bright mb-3">מה זה NUTZ?</h3>
                 <p className="font-rubik text-muted text-base leading-relaxed">
-                  NUTZ היא שיטת ליווי קליסטניקס אונליין 1:1 של ליאב ברודש - לא תוכנית PDF גנרית, אלא ליווי אישי אמיתי שמלמד אותך לשלוט בגוף שלך מהשורש עד הצמרת. השיטה משלבת תוכנית אימון מותאמת אישית, אימון מבוסס-שיטה, וידע עמוק בספורטתרפיה ובטיפול - וזה מה שמבדל את ליאב ממאמן רגיל: לא רק לבנות כוח, אלא להבין, לנמק ולשקם את הגוף מהשורש.
+                  NUTZ היא שיטת ליווי קליסטניקס אונליין 1:1 של ליאב ברודש - לא תוכנית PDF גנרית, אלא ליווי אישי אמיתי שמלמד אותך לשלוט בגוף שלך מהשורש עד הצמרת. השיטה משלבת תוכנית אימון מותאמת אישית, אימון מבוסס-שיטה, וידע עמוק ברפואה אלטרנטיבית ובטיפול - וזה מה שמבדל את ליאב ממאמן רגיל: לא רק לבנות כוח, אלא להבין, לנמק ולשקם את הגוף מהשורש.
                 </p>
               </div>
               <div>
@@ -111,7 +111,7 @@ export default function About({ mode = 'teaser' }: AboutProps) {
             <Card className="mb-12">
               <h3 className="font-rubik text-2xl font-bold text-text-primary mb-4">תעודות והסמכות</h3>
               <p className="font-rubik text-muted text-base leading-relaxed mb-8">
-                ההסמכה של ליאב חוצה שני עולמות - אימון וטיפול - וזה בדיוק מה שמייחד את השיטה: גם לבנות גוף וגם לשקם אותו. בצד האימון: מאמן כושר אישי, מדריך כושר גופני ובריאות, ומוסמך באימון פונקציונלי, עם 14+ שנות קליסטניקס ורקורד תחרותי (מקום 3 בארץ, 2022). בצד הטיפול: ספורטתרפיה ועיסוי רפואי בכיר, דיפלומת עיסוי רפואי מוסמך (Moreno World Massage College), עיסוי לימפטי וכוסות רוח, והשתלמות גמישות למאמנים. הטיפולים אינם מוצר נפרד - הם כלי בתוך השיטה.
+                ההסמכה של ליאב חוצה שני עולמות - אימון וטיפול - וזה בדיוק מה שמייחד את השיטה: גם לבנות גוף וגם לשקם אותו. בצד האימון: מאמן כושר אישי, מדריך כושר גופני ובריאות, ומוסמך באימון פונקציונלי, עם 15+ שנות קליסטניקס ורקורד תחרותי (מקום 3 בארץ, 2022). בצד הטיפול: רפואה אלטרנטיבית ועיסוי רפואי בכיר, דיפלומת עיסוי רפואי מוסמך (Moreno World Massage College), עיסוי לימפטי וכוסות רוח, והשתלמות גמישות למאמנים. הטיפולים אינם מוצר נפרד - הם כלי בתוך השיטה.
               </p>
 
               <div

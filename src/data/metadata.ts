@@ -18,7 +18,7 @@ export const pageMeta: Record<string, PageMeta> = {
   },
   about: {
     title: 'ליאב ברודש - NUTZ Calisthenics',
-    description: '14+ שנות קליסטניקס, 300+ תהליכים באונליין, רקע בספורטתרפיה. הסיפור מאחורי NUTZ.',
+    description: '15+ שנות קליסטניקס, 300+ תהליכים באונליין, רקע ברפואה אלטרנטיבית. הסיפור מאחורי NUTZ.',
   },
   contact: {
     title: 'הגשת מועמדות - NUTZ Calisthenics',

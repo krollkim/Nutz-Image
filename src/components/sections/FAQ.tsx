@@ -44,7 +44,7 @@ export default function FAQ({ category = 'all', className = '', showHeading = tr
               </button>
               {openIndex === index && (
                 <div className="px-6 py-4 bg-bg border-t border-[var(--border-subtle)]">
-                  <p className="font-rubik text-muted">{faq.answer}</p>
+                  <p className="font-rubik text-muted leading-relaxed whitespace-pre-line">{faq.answer}</p>
                 </div>
               )}
             </div>

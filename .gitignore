@@ -28,7 +28,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # ===== local env files =====
-.env
 .env*.local
 .env.development.local
 .env.test.local
@@ -54,3 +53,4 @@ certs-*.png
 # Ignored by default to keep the repo clean. Remove this line if you want to
 # version-control shared project config under .claude/.
 /.claude/
+config.bat

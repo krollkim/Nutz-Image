@@ -15,7 +15,7 @@ export default function Pricing() {
             בחר את המסלול שלך
           </h2>
           <p className="font-rubik text-muted max-w-2xl">
-            כל מסלול כולל ליווי אישי מלא. ההבדל - בעומק, במשך, ובמספר שיעורי ה-1:1.
+            כל מסלול כולל ליווי אישי מלא. ההבדל - בעומק, במשך, ובמספר שיעורי העשרה 1:1.
           </p>
         </ScrollReveal>
 
