@@ -14,6 +14,7 @@ export const SITE_DESCRIPTION =
 export const COACH_NAME = 'ליאב ברודש'
 export const CONTACT_EMAIL = 'egozcali@gmail.com'
 export const INSTAGRAM_URL = 'https://www.instagram.com/liavbrodash'
+export const WHATSAPP_URL = 'https://wa.me/972509007640'
 export const LOGO_PATH = '/images/logos/nutz-logo.png'
 
 /** Build an absolute URL from a path, using the (updatable) SITE_URL. */

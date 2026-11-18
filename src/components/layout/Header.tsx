@@ -22,7 +22,7 @@ export default function Header() {
     { label: 'בית', href: '/' },
     { label: 'השיטה', href: '/method' },
     { label: 'תוצאות', href: '/results' },
-    { label: 'עלי', href: '/about' },
+    { label: 'הסיפור שלי', href: '/about' },
     { label: 'שאלות', href: '/faq' },
   ]
 

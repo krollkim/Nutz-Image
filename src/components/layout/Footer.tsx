@@ -65,7 +65,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-text-primary transition-colors">
-                  עלי
+                  הסיפור שלי
                 </Link>
               </li>
               <li>
@@ -84,7 +84,7 @@ export default function Footer() {
 
         {/* Footer Bottom - Copyright + Links (same container) */}
         <div className="border-t border-[var(--border-subtle)] py-4 sm:py-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-between sm:items-center font-rubik text-xs sm:text-sm text-muted">
-          <p>© 2025 NUTZ - כל הזכויות שמורות</p>
+          <p>© {new Date().getFullYear()} NUTZ - כל הזכויות שמורות</p>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-text-primary transition-colors">
               פרטיות

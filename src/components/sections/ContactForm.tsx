@@ -5,6 +5,7 @@ import Image from 'next/image'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import { submitForm, FormData } from '@/lib/form'
+import { WHATSAPP_URL } from '@/lib/site'
 
 interface ContactFormProps {
   mode?: 'standalone' | 'embedded'
@@ -74,6 +75,17 @@ export default function ContactForm({ mode = 'standalone' }: ContactFormProps) {
             </h1>
             <p className="font-rubik text-muted">
               לא כל אחד מתקבל. מלא את הפרטים וליאב יחזור אליך תוך 24 שעות.
+            </p>
+          </div>
+        )}
+
+        {mode === 'embedded' && (
+          <div className="mb-8 text-right">
+            <h2 className="font-rubik text-3xl md:text-4xl font-black text-text-primary mb-3">
+              הגשת מועמדות
+            </h2>
+            <p className="font-rubik text-muted">
+              ליאב עובר על כל פנייה באופן אישי וחוזר אליך
             </p>
           </div>
         )}
@@ -195,6 +207,19 @@ export default function ContactForm({ mode = 'standalone' }: ContactFormProps) {
             >
               {isLoading ? 'שליחה...' : 'שלח מועמדות'}
             </Button>
+
+            {mode === 'embedded' && (
+              <p className="text-center">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-rubik text-sm text-muted underline underline-offset-4 hover:text-amber transition-colors"
+                >
+                  מעדיפים וואטסאפ? דברו איתי ישירות
+                </a>
+              </p>
+            )}
 
             {status === 'success' && (
               <p className="text-center font-rubik text-power-gold">

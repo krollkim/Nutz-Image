@@ -31,7 +31,7 @@ export default function About({ mode = 'teaser' }: AboutProps) {
         <div className="mb-12">
           <SectionLabel>{aboutCopy.label}</SectionLabel>
           <h2 className="font-rubik text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-text-primary mt-4 text-right">
-            למה NUTZ?
+            הכירו את ליאב
           </h2>
         </div>
 
