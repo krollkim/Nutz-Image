@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
@@ -29,6 +29,9 @@ const MASCOT_DECORATIONS = [
   { src: 'pointing-avatar', className: 'absolute top-1/4 right-1/3 w-12 h-12 -rotate-6 opacity-[0.07]' },
 ]
 
+// Valid ?plan= values. Must match the <option> values of the #cf-plan select below.
+const PLAN_VALUES = ['powerup-60', 'powerup-120', '90-days', '180-days', '360-days']
+
 export default function ContactForm({ mode = 'standalone' }: ContactFormProps) {
   const [formData, setFormData] = useState<FormData>({
     name: '',
@@ -39,6 +42,15 @@ export default function ContactForm({ mode = 'standalone' }: ContactFormProps) {
   })
   const [isLoading, setIsLoading] = useState(false)
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
+
+  // Preselect the plan from /contact?plan=<id> (pricing CTAs). Read on mount, not with
+  // useSearchParams, so the page stays statically prerendered without a Suspense boundary.
+  useEffect(() => {
+    const plan = new URLSearchParams(window.location.search).get('plan')
+    if (plan && PLAN_VALUES.includes(plan)) {
+      setFormData((prev) => ({ ...prev, plan }))
+    }
+  }, [])
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -154,7 +166,7 @@ export default function ContactForm({ mode = 'standalone' }: ContactFormProps) {
                 <option value="">בחר מסלול</option>
                 <option value="powerup-60">Power-Up שעה</option>
                 <option value="powerup-120">Power-Up שעתיים</option>
-                <option value="90-days">תהליך 90 ימים</option>
+                <option value="90-days">NUTZ 90 DAYS</option>
                 <option value="180-days">תהליך 180 ימים</option>
                 <option value="360-days">תהליך 360 ימים</option>
               </select>
