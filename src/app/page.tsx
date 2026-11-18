@@ -24,6 +24,7 @@ export default function Home() {
       <Hero
         label={homeCopy.hero.label}
         title={homeCopy.hero.title}
+        titleClassName="text-5xl md:text-7xl lg:text-6xl xl:text-7xl"
         subtitle={homeCopy.hero.subtitle}
         ctaPrimary={{ text: homeCopy.hero.ctaPrimary, href: '/contact' }}
         ctaSecondary={{ text: homeCopy.hero.ctaSecondary, href: '/results' }}

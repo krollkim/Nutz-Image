@@ -9,6 +9,8 @@ import { gsap } from '@/lib/gsap'
 interface HeroProps {
   label?: string
   title: string
+  /** Size classes for the h1. Defaults to the shared hero size. */
+  titleClassName?: string
   subtitle: string
   ctaPrimary?: { text: string; href: string }
   ctaSecondary?: { text: string; href: string }
@@ -17,6 +19,7 @@ interface HeroProps {
 export default function Hero({
   label,
   title,
+  titleClassName = 'text-5xl md:text-7xl',
   subtitle,
   ctaPrimary,
   ctaSecondary,
@@ -74,7 +77,7 @@ export default function Hero({
           )}
           <h1
             ref={titleRef}
-            className="font-rubik text-5xl md:text-7xl font-black text-gold-bright mb-6"
+            className={`font-rubik ${titleClassName} font-black text-gold-bright mb-6 whitespace-pre-line text-pretty`}
           >
             {title}
           </h1>
