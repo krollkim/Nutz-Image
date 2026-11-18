@@ -15,6 +15,8 @@ export const COACH_NAME = 'ליאב ברודש'
 export const CONTACT_EMAIL = 'egozcali@gmail.com'
 export const INSTAGRAM_URL = 'https://www.instagram.com/liavbrodash'
 export const WHATSAPP_URL = 'https://wa.me/972509007640'
+/** Plans & prices section on the method page (id="pricing" in Pricing.tsx). Every pricing link lands here. */
+export const PRICING_PATH = '/method#pricing'
 export const LOGO_PATH = '/images/logos/nutz-logo.png'
 
 /** Build an absolute URL from a path, using the (updatable) SITE_URL. */

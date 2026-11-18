@@ -10,8 +10,6 @@ interface TestimonialsProps {
 }
 
 export default function Testimonials({ mode = 'teaser' }: TestimonialsProps) {
-  const displayedTestimonials = mode === 'full' ? testimonials : testimonials.slice(0, 2)
-
   return (
     <section className="py-20 bg-surface">
       <div className="max-w-6xl mx-auto px-4">
@@ -22,10 +20,8 @@ export default function Testimonials({ mode = 'teaser' }: TestimonialsProps) {
           </h2>
         </ScrollReveal>
 
-        <StaggerReveal columns={mode === 'full' ? 3 : 2} className={`grid ${
-          mode === 'full' ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 md:grid-cols-2'
-        } gap-6 mb-12`}>
-          {displayedTestimonials.map((testimonial) => (
+        <StaggerReveal columns={3} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {testimonials.map((testimonial) => (
             <Card key={testimonial.name}>
               <p className="font-rubik text-cream text-sm mb-4 italic leading-relaxed">
                 "{testimonial.quote}"

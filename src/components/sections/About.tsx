@@ -26,7 +26,7 @@ const CERTIFICATES = [
 export default function About({ mode = 'teaser' }: AboutProps) {
 
   return (
-    <section className="py-20 bg-bg">
+    <section className={`py-20 ${mode === 'teaser' ? 'bg-surface' : 'bg-bg'}`}>
       <div className="max-w-6xl mx-auto px-4">
         <div className="mb-12">
           <SectionLabel>{aboutCopy.label}</SectionLabel>
@@ -37,36 +37,41 @@ export default function About({ mode = 'teaser' }: AboutProps) {
 
         {mode === 'teaser' ? (
           <>
-            <div className="mb-8 flex justify-center w-72 h-72 mx-auto">
-              <Image
-                src="/images/liav/profile-image.jpeg"
-                alt="ליאב ברודש - פורטרט"
-                width={288}
-                height={288}
-                className="w-full h-full object-cover rounded-card"
-              />
+            {/* Story: the turning point. The full story lives on /about. */}
+            <div className="mb-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div className="flex justify-center w-72 h-72 mx-auto">
+                <Image
+                  src="/images/liav/profile-image.jpeg"
+                  alt="ליאב ברודש - פורטרט"
+                  width={288}
+                  height={288}
+                  className="w-full h-full object-cover rounded-card"
+                />
+              </div>
+              <div className="text-right">
+                <h3 className="font-rubik text-2xl md:text-3xl font-bold text-gold-bright mb-4">
+                  {aboutCopy.story.headline}
+                </h3>
+                <p className="font-rubik text-muted text-base leading-relaxed mb-4">
+                  {aboutCopy.story.text}
+                </p>
+                <p className="font-rubik text-amber text-sm">ליאב ברודש · NUTZ Calisthenics</p>
+              </div>
             </div>
+
+            {/* Coach + therapist: what sets Liav apart */}
             <Card className="mb-12">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                  <h3 className="font-rubik text-2xl font-bold text-text-primary mb-2">
-                    ליאב ברודש
-                  </h3>
-                  <p className="font-rubik text-amber mb-4">NUTZ Calisthenics</p>
-                  <p className="font-rubik text-muted text-base leading-relaxed">
-                    {aboutCopy.shortBio}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-3 gap-4 text-center">
-                  {aboutCopy.stats.map((stat, idx) => (
-                    <div key={idx}>
-                      <p className="font-bebas text-2xl text-amber">{stat.value}{stat.suffix || ''}</p>
-                      <p className="font-rubik text-sm text-muted">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
+                {[aboutCopy.expertise.coach, aboutCopy.expertise.therapist].map((item) => (
+                  <div key={item.title}>
+                    <h3 className="font-rubik text-xl font-bold text-text-primary mb-2">{item.title}</h3>
+                    <p className="font-rubik text-muted text-base leading-relaxed">{item.text}</p>
+                  </div>
+                ))}
               </div>
+              <p className="font-rubik text-cream text-base mt-6 pt-6 border-t border-[var(--border-subtle)]">
+                {aboutCopy.expertise.note}
+              </p>
             </Card>
 
             <DualCTA secondaryText="הסיפור המלא" secondaryHref="/about" />

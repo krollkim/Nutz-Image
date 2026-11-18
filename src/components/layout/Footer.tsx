@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import Button from '@/components/ui/Button'
-import { INSTAGRAM_URL } from '@/lib/site'
+import { INSTAGRAM_URL, PRICING_PATH } from '@/lib/site'
 
 export default function Footer() {
   return (
@@ -37,12 +37,12 @@ export default function Footer() {
             <h3 className="font-bebas text-amber mb-4">THE NUTZ METHOD</h3>
             <ul className="font-rubik text-muted space-y-2">
               <li>
-                <Link href="/method" className="hover:text-text-primary transition-colors">
+                <Link href={PRICING_PATH} className="hover:text-text-primary transition-colors">
                   תהליך 90 יום
                 </Link>
               </li>
               <li>
-                <Link href="/method" className="hover:text-text-primary transition-colors">
+                <Link href={PRICING_PATH} className="hover:text-text-primary transition-colors">
                   Power-Up
                 </Link>
               </li>

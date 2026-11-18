@@ -1,146 +1,134 @@
-# NUTZ — סטטוס פרויקט (עדכון: 10 ביולי 2026)
+# NUTZ - סטטוס פרויקט
 
-**שפה:** עברית  
-**משדרג:** Next.js 14, TypeScript, Tailwind CSS, GSAP  
-**אתר:** RTL (עברית)
+**עדכון אחרון:** 23 באוקטובר 2026
+**אתר:** https://liavbrodash.com (Netlify) · Next.js 14, Tailwind, GSAP · עברית RTL
 
-> **מצב כללי:** האתר בעצם גמור. נותרו שינויי קופי נקודתיים (ממתין לתשובות FAQ נוספות מליאב).
-
----
-
-## 📋 סיכום ביצוע
-
-### ✅ הושלם (מאומת בקוד)
-
-| פריט | קובץ | סטטוס | הערה |
-|------|------|-------|------|
-| **תמונת ה-Planche** (split layout) | `src/components/sections/Method.tsx:33-47` | ✅ | גריד 2-טור: תמונה שמאל + טקסט ימין (RTL). `order-2/order-1` להפוך על דסקטופ. |
-| **ניגודיות בין הסקשנים** (רקעים מתחלפים) | `src/components/sections/*` | ✅ | Hero/Stats/CtaSection = גרדיינטים; Hook/Testimonials = `bg-surface`; Method/About/Pricing/FAQ = `bg-bg`. ערבוב קבוע. |
-| **תמונות גדולות** | `About.tsx:38` (Hero → split, ראה למטה) | ✅ | About teaser: `w-72 h-72`. ה-Hero שודרג מאז ל-split layout full-bleed (שורה נפרדת למטה). |
-| **לוגו בהאדר** | `src/components/layout/Header.tsx:27-35` | ✅ | Image component, 52×52px, לא טקסט. |
-| **סקשן התעודות** (גריד CSS אחיד) | `src/components/sections/About.tsx:100-145` | ✅ | CSS Grid: 3 עמודות דסקטופ / 2 טאבלט / 1 מובייל. `object-fit: contain`, ללא חיתוך. |
-| **ניקוי IMG_1297** | `Hero.tsx` | ✅ | הוסר; מתייחס ל-`/images/hero/hero-image.JPG`. |
-| **כותרת "למה NUTZ?"** (responsive) | `src/components/sections/About.tsx:31-33` | ✅ | `text-2xl sm:text-3xl md:text-4xl lg:text-5xl`, `text-right` (RTL), אין overflow. |
-| **הפוטר** (מבנה אחיד + מותג + CTA) | `src/components/layout/Footer.tsx` | ✅ | Container אחיד אחד (`max-w-7xl`). 3 קופסאות RTL: כרטיס מותג (טקסט+CTA "הגשת מועמדות"+אווטאר סופר) \| THE NUTZ METHOD \| NUTZ. פס קופירייט `justify-between`. FloatingCTA נעלם בכניסת הפוטר (IntersectionObserver). |
-| **טופס הגשת פרטים** (עיצוב + מיתוג) | `src/components/sections/ContactForm.tsx` | ✅ | עטוף ב-card (`bg-gradient-card`+border+`shadow-gold`). שדות אחידים `h-12`, `text-right` RTL, חצי select מותאמים עם מרווח (`pl-10`+SVG). 12 אווטארים מפוזרים ברקע (`MASCOT_DECORATIONS` array, opacity 7-9%). padding תחתון `pb-32`. |
-| **סריקת Tailwind dynamic classes** | כל `src/**` | ✅ | נסרק — אין `pb-${...}` שבורים. כל ה-interpolations הם props/lookups/conditionals עם strings מלאים. הבאג היחיד (ContactForm) תוקן. |
-| **פאזה 2 — Typography Scale** | `Method.tsx`, `Pricing.tsx`, `About.tsx` | ✅ | כותרות כרטיסים `text-lg`+bold; טקסט גוף `text-base` (16px) + `leading-relaxed`. |
-| **פאזה 2 — Orange Accent** | `SectionLabel.tsx`, `Stats.tsx`, `Method.tsx`, `Pricing.tsx` | ✅ | SectionLabel: פס כתום `border-r-4 border-flame` (RTL, גלובלי). Stats: מספר ראשון `text-flame`. Method badge "שלב" כתום. Pricing מודגש `border-flame`. |
-| **פאזה 2 — Dual CTA** | `DualCTA.tsx` + Method/About/Testimonials | ✅ | קומפוננטה לשימוש חוזר: "הגשת מועמדות" (primary) + כפתור "עוד" (secondary). ב-3 teaser בדף הבית. RTL: primary ראשון (ימין). רק ב-teaser, לא בדפים מלאים. |
-| **Hero — Split Layout (full-bleed)** | `src/components/sections/Hero.tsx` | ✅ | דסקטופ: 2-טור `lg:h-screen`, תמונה ימין full-bleed edge-to-edge (`fill`+`object-cover`+`objectPosition 50% 25%`), טקסט שמאל. מובייל: תמונה למעלה `60vh` + טקסט מתחת. RTL. |
-| **FloatingCTA — תזמון חכם** | `src/components/layout/FloatingCTA.tsx` | ✅ | לוגיקה דו-כיוונית: מוסתר כש-Hero בתצוגה, מופיע אחריו, מוסתר בפוטר (IntersectionObserver, בלי latch). מובייל בלבד (`md:hidden`), `px-6 py-2.5 text-base`. |
-| **פאזה 3 — Scroll Reveals** | `ScrollReveal.tsx` | ✅ | fade-up על כותרות/בלוקים (GSAP ScrollTrigger, `once`). עוטף רק כותרות בסקשנים עם stagger — בלי חפיפת opacity עם הכרטיסים. |
-| **פאזה 3 — Staggered Card Reveals** | `StaggerReveal.tsx` + Method/Pricing/Testimonials/Stats | ✅ | גל fade-up מדורג על קבוצות כרטיסים. **IntersectionObserver** (`threshold 0.15`, once) — לא ScrollTrigger, כדי שלא ייתקע בגלילה. ערכים: `duration 0.7`, `stagger 0.28`, `y 36`, `ease power2.out`. RTL: סדר DOM = ימין→שמאל. `gsap.set` ראשוני נגד FOUC. |
-| **פאזה 3 — Count-up Stats** | `AnimatedCounter.tsx` + `Stats.tsx` | ✅ | מספרים מ-0 ל-target (IntersectionObserver, `threshold 0.5`). |
-| **פאזה 3 — Hover Micro-interactions** | `Button.tsx`, `Card.tsx` | ✅ | Button: `transition-all` + `hover:scale-[1.02]` (+ brightness/lift קיימים). Card: `hover:shadow-gold` (+ border/lift קיימים). |
+> **בשורה אחת:** האתר עובד ונקי. עמוד הבית נבנה מחדש (22-23.10) ומחכה לקומיט. חסרים בעיקר תמונות וסרטונים, וכמה ניסוחים שליאב צריך לאשר.
 
 ---
 
-### 🔧 פתוח עכשיו (בעבודה)
+## 🎯 יעדים
 
-_עיצוב (פאזות 1-3) הושלם. נפתחה קטגוריית **SEO + GEO + תוכן משפטי** (ראה למטה). ממשיכים גם במסלול שיפור מבוסס-משוב (עם ליאב)._
-
----
-
-### 🔍 SEO + GEO + תוכן משפטי (פתוח — לפי דוח אבחון יוני 2026)
-
-> GEO = Generative Engine Optimization (אופטימיזציה למנועי AI: ChatGPT/Perplexity/Google AI Overviews).
-> מסודר לפי עדיפות. `[x]` = בוצע, `[ ]` = ממתין.
-
-#### 🔴 עדיפות גבוהה (השפעה גבוהה)
-- [x] **Structured Data (JSON-LD)** ✅ **מאומת** — `Organization`+`Person`+`WebSite` (גלובלי, `@graph` ב-layout), `Service`+5 `Offers` (דף method), `FAQPage`+18 שאלות (דף faq). קבצים: `lib/site.ts` (SITE_URL בר-עדכון), `lib/schema.ts`, `components/seo/JsonLd.tsx`. **אומת ב-validator.schema.org: 0 errors, 0 warnings בכל 3 הבלוקים.**
-- [x] **Open Graph + Twitter cards + og:image + `metadataBase`** ✅ — ב-`layout.tsx`: `metadataBase: new URL(SITE_URL)`, `openGraph` (he_IL, siteName, תיאור, תמונה) + `twitter` (`summary`). OG image = הלוגו ב-`public/images/og/og-image.jpg` (JPEG 1036×1168). ניתן להחלפה בעתיד לעיצוב 1200×630 ייעודי.
-- [x] **sitemap.xml + robots.txt + canonical** ✅ — `app/sitemap.ts` (9 דפים), `app/robots.ts` (allow all + sitemap + host), ו-`alternates.canonical` ב-9 הדפים. הכל נגזר מ-SITE_URL.
-- [x] **SITE_URL סופי** ✅ — `https://liavbrodash.com` (קנוני, בלי www). הוחלף ב-`lib/site.ts`; אומת שאין שאריות `nutz.co.il`. Footer עודכן להשתמש ב-`INSTAGRAM_URL` מ-site.ts (במקום hard-coded). viewport הועבר ל-`viewport` export נפרד (build נקי).
-
-> 🟢 **קטגוריית 🔴 (עדיפות גבוהה) הושלמה במלואה** — Structured Data + OG + sitemap/robots/canonical, כולל כל התלויי-דומיין. הדומיין הסופי: **https://liavbrodash.com**.
-
-#### 🟡 עדיפות בינונית
-- [ ] **תיקון H1** — דף `contact` חסר H1 (ContactForm משתמש ב-H2); דף `faq` עם כפילות H1/H2 (אותו טקסט "שאלות נפוצות").
-- [x] **alt עברי תיאורי** ✅ — 8 התעודות (`"תעודת הסמכה מקצועית של ליאב ברודש — NUTZ (N)"`) וה-planche (`"ליאב ברודש מבצע תרגיל פלאנץ..."`). בוצע ב-`About.tsx` + `Method.tsx`.
-- [ ] **אופטימיזציית תמונות התעודות** — מעבר 8 התעודות מ-`<img>` רגיל ל-`next/image` (lazy-load + אופטימיזציה). כרגע ב-`About.tsx` הן `<img>` ידני.
-
-#### 🟢 תוכן (דורש קלט מליאב/המשתמש — לא רק קוד)
-- [ ] **הגדרות GEO מפורשות** — משפט קנוני ברור ל"מה זה NUTZ" ו"למי השיטה מתאימה"; הסמכות (דיקור/עיסוי/ספורטתרפיה) כ**טקסט מובנה**, לא רק כתמונות תעודות.
-- [x] **דפים משפטיים** ✅ — `privacy`/`terms`/`accessibility`: layout (`pt-32` + `max-w-3xl` container + עיצוב עקבי RTL) **+ תוכן אמיתי מלא** (מבוסס פרטי ליאב, אימייל egozcali@gmail.com, בלי טלפון). placeholder יחיד שהוסר.
-- [x] **תוסף נגישות קאסטום** ✅ — `AccessibilityWidget.tsx`: כפתור צף גלובלי + פאנל (גודל טקסט, ניגודיות גבוהה, עצירת אנימציות, הדגשת קישורים, איפוס). בלי ספריות, נשמר ב-localStorage, נגיש (aria). מאוחד עם FloatingCTA ב-container `justify-between` ב-layout. כך הצהרת הנגישות הפכה לאמת.
-
-#### ✅ אימות (בסוף, אחרי ביצוע)
-- [ ] מעבר אימות מלא: schema validated (Rich Results Test), OG מופיע בשיתוף, sitemap נגיש, canonical קיים, FAQPage מזוהה.
+1. **אתר תדמית שמביא פניות:** גולש ← הגשת מועמדות ← Power-Up ← תהליך.
+2. **להעביר את ליאב:** הסיפור (מאגוז שבור לשליטה), השילוב מאמן + מטפל, שליטה בגוף ולא תרגילים, לא כל אחד מתקבל.
+3. **להימצא:** גוגל (SEO) ומנועי AI (GEO).
+4. **אתר נקי ובטוח** - אחרי אירוע הקוד הזדוני (אוגוסט 2026).
 
 ---
 
-### ✍️ עדכון תוכן + קופי (10 ביולי 2026)
+## ✅ בוצע
 
-מקצה שינויי קופי גדול מוכתב על ידי ליאב, כולל יישור SEO/GEO. **בוצע ואומת (`tsc --noEmit` נקי):**
+| תחום | מה | מתי |
+|------|----|-----|
+| עיצוב | פאזות 1-3: Hero מפוצל, רקעים מתחלפים, פוטר, טופס ממותג, תעודות, אנימציות גלילה, ספירת מספרים, hover | עד יולי |
+| SEO/GEO | JSON-LD (Organization, Person, WebSite, Service, FAQPage) מאומת, OG, sitemap, robots, canonical, דומיין סופי | יוני-יולי |
+| משפטי ונגישות | פרטיות, תנאים, הצהרת נגישות עם תוכן מלא, תוסף נגישות, alt עברי, H1 בכל דף | יולי |
+| קופי | מקצה קופי של ליאב: 15+ שנים, רפואה אלטרנטיבית, תשובות FAQ מלאות, טופס ← Google Sheets | 10.07 |
+| תמונות | 8 התעודות על `next/image` (היה כתוב כפתוח - כבר בוצע) | יולי |
+| 🔒 אבטחה | הוסר קוד זדוני (PolinRider) מ-`postcss.config.js`, נדחף ל-GitHub | 21.10 · `57cee7b` |
+| CRO | מספרים נכונים גם בלי JS, כותרת + לינק וואטסאפ בטופס, "הכירו את ליאב", "הסיפור שלי" בתפריט, meta, שנה דינמית בפוטר | 22.10 · **בסטייג'** |
+| עמוד הבית | מבנה חדש: למי זה מתאים (3 כרטיסים), הסיפור + מאמן/מטפל במקום מספרים כפולים, 3 עדויות, איך מתחילים (מועמדות ← Power-Up ← תהליך) | 22.10 · **לא בקומיט** |
+| קופי | Power-Up לפי ההגדרה של ליאב ("לא אימון ניסיון"), שאלת הפציעה ← "אני אחרי פציעה", כרטיס "חזרה מפציעה" = אחרי פיזיותרפיה | 22.10 · **לא בקומיט** |
+| ניווט | עוגן למחירים: "מסלולים ומחירים" + "תהליך 90 יום" + "Power-Up" בפוטר ← `/method#pricing` | 23.10 · **לא בקומיט** |
+| בקרה | סוכן בקרה עבר על כל השינויים הפתוחים: tsc נקי, אין באגי hydration, כל מחלקות Tailwind קיימות | 23.10 |
 
-| שינוי | מקום | סטטוס |
-|-------|------|-------|
-| **14 → 15 שנות ניסיון** (בכל האתר) | `copy.ts`, `About.tsx`, `schema.ts`, about `page.tsx` inline | ✅ |
-| **ציטוט Hook** → "אנחנו לא לומדים תרגילים, אנחנו לומדים לשלוט בגוף שלנו." | `copy.ts` | ✅ |
-| **ספורטתרפיה/דיקור → רפואה אלטרנטיבית** (הסמכה + GEO + schema) | `copy.ts`, `About.tsx`, `faq.ts`, `schema.ts`, about `page.tsx` | ✅ |
-| **תומר אביגד** — "לומד כבר שנים אצל" (לא "עבד צמוד") | `copy.ts` bio | ✅ |
-| **פרונט לבר בעברית** (לא באנגלית) | `copy.ts` step 3 | ✅ |
-| **תשובות FAQ מלאות ומפורטות של ליאב** (7 שאלות, רב-פסקה) | `faq.ts` + `FAQ.tsx` (`whitespace-pre-line`) | ✅ |
-| **תיקון מגדר** ("חיה/גברה" → "חי/גבר") | `faq.ts` | ✅ |
-| **נגישות טופס + focus-ring + hamburger ARIA + Button** | `ContactForm.tsx`, `globals.css`, `Header.tsx`, `Button.tsx` | ✅ |
-| **טופס → Google Sheets** (no-cors POST + תווית "אתר תדמית" בעמודה "משפך") | `lib/form.ts` | ✅ |
-| **תיקון אנימציות כרטיסים** (התנגשות CSS transition ↔ GSAP; `ScrollTrigger.refresh`) | `StaggerReveal.tsx`, `GSAPInit.tsx` | ✅ |
-
-#### כלל "שיעורי העשרה 1:1"
-כל "שיעורים אחד על אחד" → **"שיעורי העשרה 1:1"** (שיעורי העשרה, ע'). **החריג היחיד: Power-Up** — פגישת וידאו ראשונית (60/120 דק'), נשאר "מפגש אונליין אישי בווידאו". בוצע ב-`copy.ts` (step 2), `faq.ts`, `Pricing.tsx`, `schema.ts` (Service).
-
-#### יישור SEO / GEO
-- **SEO:** ה-meta החי הוא **inline בכל `page.tsx`** — נקי (15+, רפואה אלטרנטיבית, אין מונחים ישנים). schema (Person/Organization/WebSite/Service/FAQPage) מיושר.
-- **GEO:** `FAQPage` JSON-LD נמשך אוטומטית מ-`faq.ts`, אז התשובות המפורטות של ליאב כבר בר-ציטוט למנועי AI. בלוקי "מה זה NUTZ"/"למי מתאים" ב-`About.tsx` מיושרים.
-
-#### ⚠️ קובץ meta-data לא בשימוש (לא למחוק — מתועד בכוונה)
-> **`src/data/metadata.ts` קיים אך אינו בשימוש בכלל.** אף קובץ לא מייבא (`import`) אותו — Next.js מתעלם ממנו. ה-meta האמיתי מוגדר **inline בכל `page.tsx`**.
->
-> **אם עורכים meta — עורכים ב-`page.tsx` הרלוונטי, לא ב-`metadata.ts`.**
-> הוחלט להשאיר אותו כרגע (לא למחוק) כדי לא ליצור בלגן. תיעוד זה נועד למנוע בלבול.
+**מה מחכה לקומיט (לפי הסדר):**
+1. הסטייג' הקיים: `feat(cro): SSR stat values, form heading + WhatsApp link, coach/nav copy, meta fixes`
+2. `git add -A src docs` ואז: `feat(home): audience and how-to-start sections, story teaser, Power-Up and injury copy, pricing anchor`
+   - חובה לכלול את הקבצים החדשים `Audience.tsx` ו-`HowToStart.tsx`.
 
 ---
 
-### ⏳ ממתין / אופציונלי (לפי משוב)
+## 🔧 פתוח - מחכה להחלטה של קים
 
-#### **Phase 4: The Wow Moment — נדחית להמשך / לפי משוב**
-- ה-**count-up** של הסטטיסטיקות **כבר קיים ועובד** (`AnimatedCounter`).
-- **כניסת ה-Hero** הקיימת (GSAP על label/title/subtitle/ctas) **מספקת** — לא נוגעים בה.
-- אם יעלה צורך מהמשוב — אפשר להוסיף שכבת "wow" נוספת בהמשך.
+חבילת תיקונים מסוכן הבקרה. ממתין לאישור, ואז סוכן מממש + סוכן בודק:
 
-#### **נדחה (אופציונלי)**
-- [ ] **Parallax Hero** — תנועה עדינה בגלילה (max -50px). נדחה מפאזה 3; אפשר להחזיר בהמשך.
+- [ ] **כרטיס טוויטר:** `summary_large_image` חותך את הלוגו (תמונה לאורך 1036x1168). המלצה: לחזור ל-`summary` עד שתהיה תמונה 1200x630.
+- [ ] **לינק וואטסאפ:** להוסיף `noreferrer` (שגיאת ESLint היחידה).
+- [ ] **FAQ בעמוד הבית בלי h2:** קורא מסך שומע את השאלות כצעדים של "איך מתחילים". להוסיף "שאלות נפוצות".
+- [ ] **אין קובץ ESLint בפרויקט:** `npm run lint` לא בודק כלום. להוסיף `.eslintrc.json` (בלי התקנה).
+- [ ] **"צעד 1" בפונט Bebas:** אין בו עברית, מוצג בפונט מערכת. להעביר ל-Rubik.
+- [ ] **`About.tsx`:** להסיר `'use client'` מיותר.
+
+## 🐛 לבדוק / ידוע
+
+- [ ] **שרת ה-dev שבור** (CSS/JS מחזירים 404) כי `next build` רץ במקביל. לתקן: `Ctrl+C` ← `Remove-Item -Recurse -Force .next` ← `npm run dev`.
+- [ ] **בדיקת העוגן בדפדפן** - 6 מקרים (בית, פוטר, מעמוד אחר, טעינה ישירה, אותו עמוד, מובייל). הסקריפט מוכן, רץ אחרי תיקון השרת.
+- [ ] **כפתור צף במובייל** - לא נעלם מעל הטופס, ייתכן שמסתיר את לינק הוואטסאפ.
+- [ ] **FAQ:** לכפתור השאלה אין `aria-expanded`, ו-`<h3>` בתוך `<button>` הוא HTML לא תקין (היה קיים).
+- [ ] **שנה בפוטר** נקבעת בזמן הבילד - תתעדכן לשנה חדשה רק בדיפלוי הראשון אחרי 1 בינואר.
+- [ ] **אימות פרודקשן:** Rich Results Test, תצוגת שיתוף OG, sitemap/robots חיים.
+
+---
+
+## 💬 מחכה לליאב
+
+| נושא | מה לשאול |
+|------|----------|
+| "מטפל" | לבד עלול להיקרא כמטפל רפואי. "מטפל ברפואה משלימה"? |
+| קטע הסיפור בעמוד הבית | בלי משפט הכדורים זה נקרא כאילו תזונה ריפאה מחלה אוטואימונית. איך לסגור? |
+| משפטים ישנים שנשמעים כמו טיפול בפציעות | "הפציעה נעלמה" (עדן), "לשקם את הגוף" (x2 בעמוד הסיפור), "להורדת דלקות", "גבר דרך תזונה ורפואה אלטרנטיבית" (FAQ) |
+| עדות לכל כרטיס | טמסגן ← מאפס לשליטה, יונתן ← מתקיעות לפריצה. **לכרטיס "חזרה מפציעה" אין עדות מתאימה** (עדן לא מתאים - הפציעה "נעלמה" באימון). יש מתאמן שחזר אחרי פיזיותרפיה? |
+| משפט על השם NUTZ | אגוז קשה לפיצוח + משוגע (nuts). רוצה שורה כזו באתר? |
+| גוף כתיבה | "שלי" בעמוד השיטה מול "של ליאב" בעמוד הבית. לבחור אחד |
+| כפילות | "ליאב עובר על כל פנייה באופן אישי" מופיע פעמיים בעמוד הבית |
+| FAQ חסרות | שאלה על מחיר / זמן ביום - ההתנגדויות שחסרות |
+
+---
+
+## 📸 תמונות וסרטונים
+
+### קיים
+| מה | קובץ | איפה באתר |
+|----|------|-----------|
+| תמונת Hero | `public/images/hero/hero-image.JPG` | Hero בעמוד הבית |
+| פורטרט ליאב | `public/images/liav/profile-image.jpeg` | "הכירו את ליאב" (בית) |
+| פלאנץ | `public/images/exrecises/liav-planch.png` | עמוד השיטה בלבד |
+| 8 תעודות | `public/images/certificates/` | עמוד הסיפור |
+| לוגו + 4 קמעות | `public/images/logos/`, `mascot/` | האדר, פוטר, טופס, Hook |
+
+### חסר
+| # | מה | כמה | פורמט | איפה ייכנס | סטטוס |
+|---|----|-----|-------|------------|-------|
+| 1 | **ליאב מבצע סקילים:** פרונט, עמידת ידיים, מאסל-אפ | 3 | תמונה או קליפ 5-10 שנ', **לרוחב** | סקשן השיטה (בית + `/method`), ליד הסיפור | ⬜ לבקש מליאב |
+| 2 | **ליאב מסביר / מתקן מתאמן** (גם צילום מסך מזום) | 1-2 | לרוחב | "איך מתחילים" / Power-Up | ⬜ לבקש מליאב |
+| 3 | **ליאב בזמן טיפול** (עיסוי / כוסות רוח) | 1 | לרוחב | בלוק מאמן + מטפל | ⬜ לבקש. להיזהר שלא ייראה כמו פיזיותרפיה |
+| 4 | **סרטוני המלצה:** טמסגן, עדן, יונתן | 3 | **לאורך** 9:16, 30-60 שנ' + 5-10 שנ' של הסקיל | עמוד התוצאות + עדות בכל כרטיס "למי זה מתאים" | ⏸ נדחה (החלטת קים, 23.10). הנקודות לכל אחד מוכנות בצ'אט |
+| 5 | **עדות למתאמן שחזר אחרי פיזיותרפיה** | 1 | טקסט או סרטון | כרטיס "חזרה מפציעה" | ⬜ תלוי בליאב |
+| 6 | **תמונת שיתוף 1200x630** | 1 | JPG | og:image + טוויטר | ⬜ עיצוב |
+
+**סדר עדיפות:** 1 ← 6 ← 2 ← 3 ← 4 ← 5. סקילים הם ההוכחה הכי חזקה בתחום ויזואלי, ובעמוד הבית אין כרגע אף תמונה של סקיל.
+
+**טיפ לשליחה:** וואטסאפ כ"קובץ" ולא כתמונה/סרטון, אחרת הוא דוחס.
+
+---
+
+## 📏 החלטות קבועות (לא לשנות בלי ליאב)
+
+- **ליאב לא פיזיותרפיסט.** "חזרה מפציעה" = אחרי פיזיותרפיה / החלמה. לא לכתוב שהאימון מטפל בפציעות.
+- **Power-Up:** לא אימון ניסיון. "טעימה מהגישה והניתוח האישי - מייעצים, מכווינים ומיישמים באותו רגע". התהליך = הטמעה של הניתוח והגישה.
+- **"שיעורי העשרה 1:1"** במקום "שיעורים אחד על אחד". חריג: Power-Up = "מפגש אונליין אישי בווידאו".
+- **15+ שנים**, **רפואה אלטרנטיבית** (לא ספורטתרפיה / דיקור).
+- **בלי מקפים ארוכים** (— / –) בשום טקסט באתר. רק `-`.
+- **לא לגעת** בכותרת ה-Hero, בתת-כותרת וב-"NUTZ CALISTHENICS" בלי אישור.
+- **הניסוח של ליאב נשאר.** משנים מבנה, לא את הקול שלו.
+- **מחירים** נשארים בעמוד השיטה (ערך לפני מחיר), עם עוגן `#pricing`.
 
 ---
 
 ## 🛠️ כללי עבודה
 
-1. **עברית לכל אורך:** הוראות, קוד, הערות — כל פה עברית
-2. **ללא Playwright:** בדיקה ידנית בדפדפן. אין צילום-מסך אוטומטי — הוא בלבול יותר מאשר עזרה
-3. **ניקוי .next cache:** אם משהו "שבור" לאחר שינויים (CSS 404, build error זר), חיסול `rm -rf .next` ובנייה חדשה
-4. **Tailwind dynamic classes:** ✋ ללא `className="text-${size}"` או `pb-${value}"` — Tailwind compiler לא רואה אלה ב-build time. תמיד: `className={`${condition ? 'text-lg' : 'text-base'}`}` (explicit full strings)
-5. **Hot-reload:** `npm run dev` נשאר פתוח. שינויים בקוד → hot-reload automatic. לא לעצור/להתחיל שוב מלחץ
+1. **סוכנים:** כל שינוי - סוכן מממש + סוכן בקרה נפרד. השיחה הראשית מתאמת ומדווחת.
+2. **בלי התקנות** בלי אישור מפורש של קים (כולל `npx`, `playwright install`).
+3. **קומיט / push - רק קים.** Claude מסטג'ג' ונותן הודעת קומיט בשורה אחת באנגלית.
+4. **לא להריץ `next build` כש-`npm run dev` פתוח** - שניהם כותבים ל-`.next` וזה שובר את ה-dev.
+5. **שבור אחרי שינויים** (CSS 404 וכו'): לעצור dev ← למחוק `.next` ← `npm run dev`.
+6. **Tailwind:** בלי `text-${size}` דינמי. רק מחרוזות מלאות.
+7. **Playwright:** הכלל הישן היה "בלי Playwright, בדיקה ידנית". ב-23.10 סוכן השתמש בו (עם Chrome המותקן, בלי הורדה) לבדיקת העוגן. **להחליט אם הכלל משתנה.**
 
----
+## 📝 הערות טכניות
 
-## 📝 ערים ממשימות אחרונות
-
-- **Planche image:** Layout שפיצנו — 2-col grid עם order flip עבור RTL
-- **Section backgrounds:** Alternating colors = הרבה יותר טוב מ-brown monotony
-- **Footer:** Consolidated container — סדרנו, אבל עדיין עדין
-- **Certificates:** Simple CSS Grid (לא masonry, לא react-photo-album) — קל וקיים
-- **Form padding:** Tailwind dynamic class bug תוקן — pb עכשיו חי
-
----
-
-## 🎯 הבא
-
-1. **🟡 אופטימיזציית 8 התעודות** — מעבר מ-`<img>` ל-`next/image` (lazy-load + אופטימיזציה). *(תיקון H1 + alt כבר בוצעו)*
-2. **🟢 תוכן GEO** — הגדרות מפורשות "מה זה NUTZ"/"למי מתאים" + הסמכות כטקסט (דורש קלט מליאב).
-3. **✅ אימות סופי** — Rich Results Test, בדיקת OG בשיתוף, sitemap/robots נגישים בפרודקשן.
-4. *(אופציונלי)* פאזה 4 wow / Parallax Hero.
-
----
-
-**סטטוס:** ✅ **פאזות 1-3 הושלמו** (עיצוב) + **משפטי/נגישות/alt**. 🔴 **קטגוריית SEO/GEO עדיפות גבוהה הושלמה במלואה** (Structured Data מאומת + OG + sitemap/robots/canonical + דומיין סופי **liavbrodash.com**). ✍️ **מקצה קופי/תוכן יולי 2026 בוצע** (15+, רפואה אלטרנטיבית, תשובות FAQ של ליאב, שיעורי העשרה, טופס→Sheets, נגישות). **נותר:** תשובות FAQ נוספות מליאב, 🟡 אופטימיזציית תעודות, ואימות פרודקשן. **הערה:** `src/data/metadata.ts` לא בשימוש (מתועד, לא נמחק).
+- `src/data/metadata.ts` **לא בשימוש** - ה-meta האמיתי inline בכל `page.tsx`. לא למחוק (החלטה קודמת).
+- המספרים (`AnimatedCounter`): הערך הסופי ב-HTML, הספירה רק בדפדפן, מכבד prefers-reduced-motion.
+- `FAQ` מקבל `className` של רקע שמחליף את ברירת המחדל `bg-bg`.
+- כל הלינקים למחירים דרך `PRICING_PATH` ב-`src/lib/site.ts`.

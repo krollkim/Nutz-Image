@@ -5,6 +5,8 @@ import Hook from '@/components/sections/Hook'
 import Method from '@/components/sections/Method'
 import About from '@/components/sections/About'
 import Testimonials from '@/components/sections/Testimonials'
+import Audience from '@/components/sections/Audience'
+import HowToStart from '@/components/sections/HowToStart'
 import FAQ from '@/components/sections/FAQ'
 import ContactForm from '@/components/sections/ContactForm'
 import ScrollReveal from '@/components/ui/ScrollReveal'
@@ -30,13 +32,15 @@ export default function Home() {
       <ScrollReveal>
         <Hook quote={homeCopy.hook.quote} />
       </ScrollReveal>
-      <Method mode="teaser" />
+      <Audience />
       <ScrollReveal>
         <About mode="teaser" />
       </ScrollReveal>
+      <Method mode="teaser" />
       <Testimonials mode="teaser" />
+      <HowToStart />
       <ScrollReveal>
-        <FAQ category="home" className="bg-bg" />
+        <FAQ category="home" className="bg-surface" />
       </ScrollReveal>
       <ScrollReveal>
         <ContactForm mode="embedded" />

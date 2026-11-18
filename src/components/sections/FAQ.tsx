@@ -19,7 +19,7 @@ export default function FAQ({ category = 'all', className = '', showHeading = tr
     : faqs.filter((faq) => faq.categories.includes(category))
 
   return (
-    <section className={`py-20 bg-bg ${className}`}>
+    <section className={`py-20 ${className || 'bg-bg'}`}>
       <div className="max-w-4xl mx-auto px-4">
         {category === 'all' && showHeading && (
           <div className="mb-12">

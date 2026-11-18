@@ -7,7 +7,7 @@ import { plans } from '@/data/pricing'
 
 export default function Pricing() {
   return (
-    <section className="py-20 bg-bg">
+    <section id="pricing" className="py-20 bg-bg scroll-mt-8">
       <div className="max-w-7xl mx-auto px-4">
         <ScrollReveal className="mb-12">
           <SectionLabel>CHOOSE YOUR PATH</SectionLabel>
