@@ -1,178 +1,299 @@
+'use client'
+
+import { Fragment, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import SectionLabel from '@/components/ui/SectionLabel'
-import Card from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
-import StaggerReveal from '@/components/ui/StaggerReveal'
 import ScrollReveal from '@/components/ui/ScrollReveal'
-import { plans, tiers, formatPrice, type Plan, type PlanTier } from '@/data/pricing'
+import { ScrollTrigger } from '@/lib/gsap'
+import { plans, tiers, formatPrice, type Plan } from '@/data/pricing'
 
 /*
- * "Climbing the tree" layout: one vertical trunk (left edge in RTL) linking three tiers,
- * top to bottom: key (Power-Up) -> product (NUTZ 90 DAYS) -> continue (180 / 360).
+ * "Climbing the tree" (design 1b): one trunk on the right (RTL start side) and one row per
+ * plan, top to bottom: key (Power-Up) -> product (NUTZ 90 DAYS) -> continue (180 / 360).
+ * Every row is an accordion item and exactly one is open at a time (no close-all). The open
+ * row's dot grows and holds the squirrel, so the squirrel jumps to whichever row is opened.
  *
- * Trunk geometry (keep these in sync): the trunk wrapper has pl-10 / md:pl-20, the trunk
- * line is centred 20px / 40px from the wrapper's left edge, and every node is offset from
- * its <li> by -(gutter - trunk centre) - (node width / 2).
+ * Geometry (keep in sync): the trunk is 6px wide at right-6, so its centre is 27px from the
+ * list's right edge; every row starts with a 54px dot column (centre 27px). Group labels are
+ * indented 62px to line up with the cards.
  */
+
+const DEFAULT_OPEN_ID = '90-days'
+
+/** Panel/dot transition is 300ms; give it a little slack before treating layout as settled. */
+const SETTLE_MS = 350
+
+/** Any of these from the user cancels the scroll pin, so it never fights their own scrolling. */
+const USER_INPUT_EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+
+/** True when panels switch in (about) one frame: OS reduced motion or the site's a11y widget. */
+function isInstantMotion() {
+  return (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.classList.contains('a11y-no-motion')
+  )
+}
 
 const contactHref = (id: string) => `/contact?plan=${id}`
 
-function TierNode({ tier }: { tier: PlanTier }) {
-  const isProduct = tier === 'product'
+function CheckIcon() {
   return (
-    <span
+    <svg
       aria-hidden="true"
-      className={`absolute top-[3px] left-[-27px] h-3.5 w-3.5 rounded-full border-2 md:top-px md:left-[-49px] md:h-[18px] md:w-[18px] ${
-        isProduct
-          ? 'border-flame bg-flame shadow-[0_0_0_5px_rgba(224,123,45,0.2)]'
-          : 'border-amber bg-bg'
-      }`}
-    />
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="shrink-0 text-amber"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
   )
 }
 
-function PlanCard({ plan }: { plan: Plan }) {
-  return (
-    <Card className="flex h-full flex-col gap-4">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <p className="font-bebas text-sm tracking-wider text-amber">
-            {/* LTR isolate: "180 DAYS" would otherwise render as "DAYS 180" in RTL */}
-            <span dir="ltr">{plan.label}</span>
-          </p>
-          <h4 className="font-rubik text-base font-bold leading-snug text-text-primary">
-            {plan.title}
-          </h4>
-          <p className="mt-1 font-rubik text-sm text-muted">{plan.subtitle}</p>
-        </div>
-        <p className="shrink-0 whitespace-nowrap">
-          <span className="font-bebas text-3xl leading-none text-cream">
-            {formatPrice(plan.price)}
-          </span>{' '}
-          <span className="font-rubik text-xs text-muted">{plan.currency}</span>
-        </p>
-      </div>
+/** Trunk dot: 16px, 22px for the main product, 50px with the squirrel when its row is open. */
+function TrunkDot({ open, main }: { open: boolean; main: boolean }) {
+  const tone = open
+    ? 'h-[50px] w-[50px] border-flame bg-warm-lift'
+    : main
+      ? 'h-[22px] w-[22px] border-flame bg-flame'
+      : 'h-4 w-4 border-amber bg-amber'
 
-      <div className="flex flex-1 flex-wrap items-end justify-between gap-4">
-        {plan.features.length > 0 && (
-          <ul className="self-start space-y-1.5 font-rubik text-sm text-cream">
-            {plan.features.map((feature) => (
-              <li key={feature} className="flex gap-2">
-                <span aria-hidden="true" className="text-amber">
-                  ✓
-                </span>
-                {feature}
-              </li>
-            ))}
-          </ul>
+  return (
+    <div aria-hidden="true" className="flex w-[54px] flex-none justify-center pt-2">
+      <div
+        className={`flex items-end justify-center overflow-hidden rounded-full border-2 shadow-[0_0_0_4px_var(--color-bg)] transition-all duration-300 motion-reduce:transition-none ${tone}`}
+      >
+        {open && (
+          <Image
+            src="/images/mascot/super-avatar.png"
+            alt=""
+            width={58}
+            height={58}
+            className="h-[58px] w-[58px] max-w-none shrink-0 object-cover object-[50%_10%]"
+          />
         )}
-        <Button
-          variant="secondary"
-          size="sm"
-          href={contactHref(plan.id)}
-          className="inline-block shrink-0 whitespace-nowrap"
-        >
-          בחר מסלול<span className="sr-only"> {plan.title}</span>
-        </Button>
       </div>
-    </Card>
+    </div>
   )
 }
 
-function ProductCard({ plan }: { plan: Plan }) {
-  const stepsId = `plan-${plan.id}-steps`
-  const includesId = `plan-${plan.id}-includes`
+function PlanRow({
+  plan,
+  open,
+  onOpen,
+}: {
+  plan: Plan
+  open: boolean
+  onOpen: (header: HTMLButtonElement) => void
+}) {
+  const main = plan.tier === 'product'
+  const headerId = `pricing-${plan.id}-header`
+  const panelId = `pricing-${plan.id}-panel`
+
+  const cardTone = main
+    ? 'border-flame bg-gradient-hero shadow-[0_0_40px_rgba(224,123,45,0.18)]'
+    : open
+      ? 'border-[var(--border-strong)] bg-warm-lift'
+      : 'border-transparent bg-surface'
 
   return (
-    <article className="relative overflow-hidden rounded-card border border-flame bg-gradient-hero p-6 shadow-[0_0_60px_rgba(224,123,45,0.18)] sm:p-8 md:p-10">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-cta" />
+    <div className="relative flex items-start gap-2.5">
+      <TrunkDot open={open} main={main} />
 
-      <div className="grid gap-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-10">
-        {/* Title + price (right column on desktop) */}
-        <div className="md:col-start-1 md:row-start-1">
-          <h4 className="whitespace-nowrap font-bebas text-5xl leading-none tracking-wide text-gold-bright lg:text-6xl">
-            {plan.title}
-          </h4>
-          <p className="mt-2 font-rubik text-lg font-bold text-text-primary md:text-xl">
-            {plan.subtitle}
-          </p>
-          <p className="mt-6 flex items-baseline gap-2">
-            <span className="font-bebas text-6xl leading-none text-amber md:text-7xl">
-              {formatPrice(plan.price)}
-            </span>
-            <span className="font-rubik text-base text-muted">{plan.currency}</span>
-          </p>
-        </div>
-
-        {/* Process + inclusions (left column on desktop) */}
-        <div className="space-y-6 md:col-start-2 md:row-span-2 md:row-start-1">
-          {plan.steps && plan.steps.length > 0 && (
-            <div>
-              <p id={stepsId} className="mb-3 font-rubik text-sm font-bold tracking-wider text-amber">
-                התהליך
-              </p>
-              <ol aria-labelledby={stepsId} className="space-y-2.5">
-                {plan.steps.map((step, idx) => (
-                  <li key={step} className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] font-bebas text-base text-flame"
-                    >
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-rubik text-text-primary">{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-
-          {plan.features.length > 0 && (
-            <div className="border-t border-[var(--border-subtle)] pt-5">
-              <p id={includesId} className="mb-2 font-rubik text-sm font-bold tracking-wider text-amber">
-                כולל
-              </p>
-              <ul
-                aria-labelledby={includesId}
-                className="flex flex-wrap gap-x-5 gap-y-1.5 font-rubik text-sm text-cream"
-              >
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex gap-2">
-                    <span aria-hidden="true" className="text-amber">
-                      ✓
-                    </span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-
-        {/* Recommendation + CTA (under the price on desktop, last on mobile) */}
-        <div className="space-y-4 md:col-start-1 md:row-start-2 md:self-end">
-          {plan.recommendation && (
-            <p className="font-rubik text-sm font-medium text-gold-bright">{plan.recommendation}</p>
-          )}
-          <Button
-            variant="primary"
-            size="lg"
-            href={contactHref(plan.id)}
-            className="flex w-full justify-center md:inline-flex md:w-auto"
+      <div
+        className={`min-w-0 flex-1 overflow-hidden rounded-card border text-text-primary transition-colors duration-300 motion-reduce:transition-none ${cardTone}`}
+      >
+        <h4>
+          <button
+            type="button"
+            id={headerId}
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={(event) => onOpen(event.currentTarget)}
+            className={`flex w-full items-center justify-between gap-2.5 px-[18px] py-3.5 text-right focus-visible:outline-offset-[-2px] ${
+              open ? 'cursor-default' : ''
+            }`}
           >
-            בחר מסלול<span className="sr-only"> {plan.title}</span>
-          </Button>
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="font-bebas text-[13px] leading-none tracking-[0.12em] text-amber">
+                {/* LTR isolate: "180 DAYS" would otherwise render as "DAYS 180" in RTL */}
+                <span dir="ltr">{plan.label}</span>
+              </span>
+              <span
+                className={
+                  main
+                    ? 'whitespace-nowrap font-bebas text-[28px] leading-none tracking-wide text-gold-bright'
+                    : 'font-rubik text-[17px] font-bold leading-[1.15]'
+                }
+              >
+                {plan.title}
+              </span>
+            </span>
+            <span className="flex flex-none items-baseline gap-1">
+              <span
+                className={`font-bebas text-[26px] leading-none ${main ? 'text-amber' : 'text-cream'}`}
+              >
+                {formatPrice(plan.price)}
+              </span>
+              <span className="font-rubik text-[11px] opacity-75">{plan.currency}</span>
+            </span>
+          </button>
+        </h4>
+
+        {/* Closed panels stay in the DOM (SEO) but are invisible: out of the tab order and the a11y tree. */}
+        <div
+          id={panelId}
+          role="region"
+          aria-labelledby={headerId}
+          className={`grid transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none ${
+            open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'
+          }`}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="flex flex-col gap-2.5 px-[18px] pb-[18px] font-rubik">
+              <p className="text-sm opacity-80">{plan.subtitle}</p>
+
+              {plan.steps && plan.steps.length > 0 && (
+                <ol
+                  aria-label="שלבי התהליך"
+                  className="flex flex-col gap-1.5 border-y border-[var(--border-subtle)] py-2.5"
+                >
+                  {plan.steps.map((step, idx) => (
+                    <li key={step} className="flex items-baseline gap-2.5 text-sm">
+                      <span
+                        aria-hidden="true"
+                        className="w-5 shrink-0 font-bebas text-base leading-none text-flame"
+                      >
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {plan.features.length > 0 && (
+                <ul className="flex flex-col gap-2.5">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2 text-sm">
+                      <CheckIcon />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {plan.recommendation && (
+                <p className="rounded-xl bg-warm-lift px-3.5 py-2.5 text-[13px] leading-relaxed text-cream">
+                  {plan.recommendation}
+                </p>
+              )}
+
+              <Button
+                variant={main ? 'primary' : 'secondary'}
+                href={contactHref(plan.id)}
+                className="flex w-full justify-center"
+              >
+                בחר מסלול<span className="sr-only"> {plan.title}</span>
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
-    </article>
+    </div>
   )
 }
 
 export default function Pricing() {
+  const [openId, setOpenId] = useState(DEFAULT_OPEN_ID)
+  const stopPin = useRef<(() => void) | null>(null)
+  const refreshTimer = useRef<number | null>(null)
+  const lastSwitchAt = useRef(-Infinity)
+
+  useEffect(
+    () => () => {
+      stopPin.current?.()
+      if (refreshTimer.current !== null) window.clearTimeout(refreshTimer.current)
+    },
+    []
+  )
+
+  // Row heights changed, so every ScrollTrigger below this section (FAQ, CTA reveals) was
+  // measured against the old layout. Re-measure once the panels settle. A timeout (not
+  // transitionend) also covers reduced motion, where there is no transition to end.
+  const scheduleRefresh = () => {
+    if (refreshTimer.current !== null) window.clearTimeout(refreshTimer.current)
+    refreshTimer.current = window.setTimeout(() => {
+      refreshTimer.current = null
+      ScrollTrigger.refresh()
+    }, SETTLE_MS)
+  }
+
+  // Keep the clicked header still while a panel above it collapses. Without this, a row below
+  // the open one jumps up by the collapsed panel's height (often out of view).
+  const pinHeader = (header: HTMLButtonElement) => {
+    const instant = isInstantMotion()
+    const startTop = header.getBoundingClientRect().top
+    const until = performance.now() + SETTLE_MS
+    // Instant motion: one correction once layout lands. Checked on two frames because the
+    // a11y-no-motion class leaves a 0.001ms transition that lands one frame late.
+    let framesLeft = 2
+    let frame = 0
+    let listening = false
+
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      if (listening) USER_INPUT_EVENTS.forEach((type) => window.removeEventListener(type, stop, true))
+      if (stopPin.current === stop) stopPin.current = null
+    }
+
+    const step = () => {
+      const drift = header.getBoundingClientRect().top - startTop
+      if (drift !== 0) window.scrollBy({ top: drift, behavior: 'instant' })
+      // Listen from the first frame on, so the click that started the pin doesn't cancel it.
+      if (!listening) {
+        USER_INPUT_EVENTS.forEach((type) =>
+          window.addEventListener(type, stop, { capture: true, passive: true })
+        )
+        listening = true
+      }
+      const more = instant ? --framesLeft > 0 : performance.now() < until
+      if (more) frame = requestAnimationFrame(step)
+      else stop()
+    }
+
+    frame = requestAnimationFrame(step)
+    stopPin.current = stop
+  }
+
+  const openPlan = (id: string, header: HTMLButtonElement) => {
+    if (id === openId) return
+    // Cancel any running pin before measuring, so the new start position is the real one.
+    stopPin.current?.()
+
+    const now = performance.now()
+    const settling = now - lastSwitchAt.current < SETTLE_MS
+    lastSwitchAt.current = now
+    const openIsAbove =
+      plans.findIndex((p) => p.id === openId) < plans.findIndex((p) => p.id === id)
+
+    // Pin only when something above the header can move: the open panel is above it, or a
+    // previous switch is still collapsing a panel (rapid clicks).
+    if (openIsAbove || settling) pinHeader(header)
+    setOpenId(id)
+    scheduleRefresh()
+  }
+
   return (
     <section id="pricing" className="py-20 bg-bg scroll-mt-8">
-      <div className="max-w-4xl mx-auto px-4">
-        <ScrollReveal className="mb-14">
+      <div className="max-w-xl mx-auto px-4">
+        <ScrollReveal className="mb-12">
           <SectionLabel>CHOOSE YOUR PATH</SectionLabel>
           <h2 className="font-rubik text-4xl md:text-5xl font-black text-text-primary mt-4 mb-4">
             בחר את המסלול שלך
@@ -183,64 +304,45 @@ export default function Pricing() {
           </p>
         </ScrollReveal>
 
-        <div className="relative pl-10 md:pl-20">
-          {/* Trunk */}
-          <span
-            aria-hidden="true"
-            className="absolute top-2 bottom-0 left-[18px] w-1 rounded-full bg-gradient-to-b from-[rgba(212,162,78,0.35)] via-[rgba(224,123,45,0.6)] to-[rgba(212,162,78,0.05)] md:left-[38px]"
-          />
+        <ScrollReveal>
+          <div className="relative flex flex-col gap-3">
+            {/* Trunk */}
+            <span
+              aria-hidden="true"
+              className="absolute top-2.5 bottom-2.5 right-6 w-1.5 rounded-full bg-[rgba(212,162,78,0.28)]"
+            />
 
-          <ol className="space-y-14 md:space-y-16">
-            {tiers.map((tier) => {
-              const tierPlans = plans.filter((plan) => plan.tier === tier.id)
-              const isProduct = tier.id === 'product'
+            {plans.map((plan, idx) => {
+              // Group label above the first plan of each tier.
+              const tier =
+                idx === 0 || plans[idx - 1].tier !== plan.tier
+                  ? tiers.find((t) => t.id === plan.tier)
+                  : undefined
 
               return (
-                <li key={tier.id} className="relative">
-                  <TierNode tier={tier.id} />
-
-                  <ScrollReveal className="mb-5">
-                    <h3 className="font-rubik text-sm font-bold tracking-wider text-amber">
-                      {tier.label}
-                    </h3>
-                    {tier.description && (
-                      <p className="mt-2 max-w-2xl font-rubik text-muted">{tier.description}</p>
-                    )}
-                  </ScrollReveal>
-
-                  {isProduct ? (
-                    <div className="relative">
-                      {/* Mascot on the trunk, beside the main product */}
-                      <div
-                        aria-hidden="true"
-                        className="absolute top-10 left-[-38px] h-9 w-9 overflow-hidden rounded-full border-2 border-flame bg-warm-lift md:left-[-72px] md:h-16 md:w-16"
-                      >
-                        <Image
-                          src="/images/mascot/pointing-avatar.png"
-                          alt=""
-                          width={128}
-                          height={128}
-                          className="h-full w-full scale-125 object-cover object-top"
-                        />
-                      </div>
-                      {tierPlans.map((plan) => (
-                        <ScrollReveal key={plan.id}>
-                          <ProductCard plan={plan} />
-                        </ScrollReveal>
-                      ))}
+                <Fragment key={plan.id}>
+                  {tier && (
+                    <div className="pr-[62px] pt-1.5">
+                      <h3 className="font-rubik text-xs font-bold tracking-[0.12em] text-amber">
+                        {tier.label}
+                      </h3>
+                      {tier.description && (
+                        <p className="mt-1.5 font-rubik text-sm leading-relaxed text-muted">
+                          {tier.description}
+                        </p>
+                      )}
                     </div>
-                  ) : (
-                    <StaggerReveal columns={2} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      {tierPlans.map((plan) => (
-                        <PlanCard key={plan.id} plan={plan} />
-                      ))}
-                    </StaggerReveal>
                   )}
-                </li>
+                  <PlanRow
+                    plan={plan}
+                    open={plan.id === openId}
+                    onOpen={(header) => openPlan(plan.id, header)}
+                  />
+                </Fragment>
               )
             })}
-          </ol>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   )

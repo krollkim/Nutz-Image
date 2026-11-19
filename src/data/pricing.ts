@@ -39,7 +39,6 @@ export const tiers: PlanTierInfo[] = [
   {
     id: 'continue',
     label: 'להמשיך לטפס',
-    description: 'המשך למי שסיים את ה-90 יום.',
   },
 ]
 
