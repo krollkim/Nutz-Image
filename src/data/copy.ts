@@ -1,10 +1,17 @@
 // Complete copy for all pages from PROJECT_PLAN.md section 13
 
 export const homeCopy = {
+  // Home hero (layout 3C). "\n" in the title is the line break in the h1.
   hero: {
     label: 'NUTZ CALISTHENICS',
-    title: 'האתגר לא נהיה קל יותר.\nאתה נהיה טוב יותר.',
-    subtitle: 'ליווי קליסטניקס אונליין 1:1 מותאם אישית מליאב - אתלט ומאמן 15+ שנים',
+    service: 'ליווי קליסטניקס אונליין 1:1 עם ליאב. כולם מתחילים מהשורש.',
+    story: {
+      muted: 'כל היום אתה יושב.',
+      bold: 'אצלנו עומדים על הידיים.',
+      lead: 'מטורף? בדיוק. בגלל זה קוראים לנו',
+      name: 'NUTZ',
+    },
+    title: 'תדמיין לאן הגוף שלך\nיכול להגיע.',
     ctaPrimary: 'הגשת מועמדות לתהליך',
     ctaSecondary: 'צפה בתוצאות',
   },

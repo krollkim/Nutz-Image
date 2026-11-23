@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Hero from '@/components/sections/Hero'
+import HomeHero from '@/components/sections/HomeHero'
 import Stats from '@/components/sections/Stats'
 import Hook from '@/components/sections/Hook'
 import Method from '@/components/sections/Method'
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <Hero
+      <HomeHero
         label={homeCopy.hero.label}
+        service={homeCopy.hero.service}
+        story={homeCopy.hero.story}
         title={homeCopy.hero.title}
-        titleClassName="text-5xl md:text-7xl lg:text-6xl xl:text-7xl"
-        subtitle={homeCopy.hero.subtitle}
         ctaPrimary={{ text: homeCopy.hero.ctaPrimary, href: '/contact' }}
         ctaSecondary={{ text: homeCopy.hero.ctaSecondary, href: '/results' }}
       />
