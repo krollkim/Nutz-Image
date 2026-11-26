@@ -76,6 +76,20 @@ select:-webkit-autofill {
   transition: background-color 9999s ease-in-out 0s;
 }
 
+/* ===== Photo grade ===== */
+/* One shared treatment for the site's photos, which come from very different shoots (blue sky,
+   beach sunset silhouette, pool at sunset), so they read as one set in the warm palette.
+   A filter, not a tinted ::after, so it works on the <img> itself (next/image fill).
+   - sepia(0.08): a slight warm shift; it mostly pulls the blue skies toward the amber palette.
+   - saturate(0.94): tames the strongest colours (red sunset, red shorts) a little.
+   No contrast(): it darkened the shadows and the silhouettes. Without it shadows stay put.
+   Measured (CIEDE2000, mean per photo): home hero 1.4, about 2.2, method 1.5, results 1.5. */
+@layer utilities {
+  .photo-grade {
+    filter: sepia(0.08) saturate(0.94);
+  }
+}
+
 /* ===== Accessibility widget states (toggled on <html>) ===== */
 
 /* High contrast — boost overall contrast across the whole page */

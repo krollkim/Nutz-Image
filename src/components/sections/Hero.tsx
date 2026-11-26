@@ -6,6 +6,18 @@ import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
 import { gsap } from '@/lib/gsap'
 
+interface HeroImage {
+  src: string
+  alt: string
+  /**
+   * object-position for the cover crop. Below lg the box is 100vw x 60vh (wider than the
+   * portrait photos, so this picks the y window); from lg it is 50vw x 100vh, and the fixed
+   * header (85px, 92% opaque) covers its top. The x value only matters on tall lg screens
+   * (1024x1366), where the box is narrower than the photo. Defaults to '50% 25%'.
+   */
+  objectPosition?: string
+}
+
 interface HeroProps {
   label?: string
   title: string
@@ -14,6 +26,14 @@ interface HeroProps {
   subtitle: string
   ctaPrimary?: { text: string; href: string }
   ctaSecondary?: { text: string; href: string }
+  /** Photo for the image column. Defaults to Liav flexing by the pool at sunset. */
+  image?: HeroImage
+}
+
+const DEFAULT_IMAGE: HeroImage = {
+  src: '/images/hero/hero-image.JPG',
+  alt: 'ליאב ברודש',
+  objectPosition: '50% 25%',
 }
 
 export default function Hero({
@@ -23,6 +43,7 @@ export default function Hero({
   subtitle,
   ctaPrimary,
   ctaSecondary,
+  image = DEFAULT_IMAGE,
 }: HeroProps) {
   const labelRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -58,13 +79,16 @@ export default function Hero({
         {/* Image column (right in RTL) — full-bleed, edge-to-edge */}
         <div className="relative h-[60vh] lg:h-full w-full">
           <Image
-            src="/images/hero/hero-image.JPG"
-            alt="ליאב ברודש"
+            src={image.src}
+            alt={image.alt}
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-            style={{ objectPosition: '50% 25%' }}
+            // lg starts at 1024px (two columns). There the box is 50vw x 100vh, so on tall screens
+            // (1024x1366) cover is height-bound and draws the photo 100vh x (w/h) wide: 68vh covers
+            // the portrait photos used here (w/h up to 0.68). Below lg cover is width-bound: 100vw.
+            sizes="(min-width: 1024px) max(50vw, 68vh), 100vw"
+            className="object-cover photo-grade"
+            style={{ objectPosition: image.objectPosition ?? '50% 25%' }}
           />
         </div>
 

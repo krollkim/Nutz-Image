@@ -15,7 +15,17 @@ export const metadata: Metadata = {
 export default function ResultsPage() {
   return (
     <main>
-      <Hero title={resultsCopy.hero.title} subtitle={resultsCopy.hero.subtitle} />
+      <Hero
+        title={resultsCopy.hero.title}
+        subtitle={resultsCopy.hero.subtitle}
+        // Same photo as the default (no trainee photo yet). y 15% instead of 25%: at 1280x720 the
+        // top of the hair sat under the fixed header.
+        image={{
+          src: '/images/hero/hero-image.JPG',
+          alt: 'ליאב ברודש',
+          objectPosition: '50% 15%',
+        }}
+      />
       <Testimonials mode="full" />
       <ScrollReveal>
         <FAQ category="results" />

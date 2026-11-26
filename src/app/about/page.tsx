@@ -18,6 +18,13 @@ export default function AboutPage() {
       <Hero
         title={aboutCopy.hero.title}
         subtitle={aboutCopy.hero.subtitle}
+        // The story ends with "היום אני בריא". y 45% keeps both fists, the face and the torso in
+        // frame from 390x844 to 1920x1080.
+        image={{
+          src: '/images/skills/liav-arms-spread-sky.jpg',
+          alt: 'ליאב ברודש עם ידיים פרושות לשמיים',
+          objectPosition: '50% 45%',
+        }}
       />
       <ScrollReveal>
         <About mode="full" />

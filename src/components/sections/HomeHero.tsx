@@ -133,7 +133,7 @@ export default function HomeHero({
             // Two columns: 42vw; in landscape below lg the box is at least 640px tall, so cover renders
             // the 9:16 photo at least 360px wide. One column: 100vw, or 75vh once the 75svh width cap binds.
             sizes="(min-width: 1024px) 42vw, (min-width: 640px) and (orientation: landscape) max(42vw, 360px), (min-aspect-ratio: 3/4) 75vh, 100vw"
-            className="object-cover"
+            className="object-cover photo-grade"
             style={{ objectPosition: '50% 15%' }}
           />
         </div>
