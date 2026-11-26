@@ -11,9 +11,11 @@ export default function Footer() {
         {/* Three boxes in one row (RTL) */}
         <div className="py-8 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-14">
           {/* Box 1 (right/RTL) - Brand card + CTA (spans 2 cols) */}
-          <div className="md:col-span-2 flex items-center justify-center gap-5 bg-gradient-card border border-[var(--border-subtle)] rounded-card px-5 py-4">
+          {/* flex-wrap + basis-0/grow/max-w-max on the text: it only wraps (avatar under the text) when
+              even the narrowest text column does not fit, e.g. 150% text at 320px. */}
+          <div className="md:col-span-2 flex flex-wrap items-center justify-center gap-5 bg-gradient-card border border-[var(--border-subtle)] rounded-card px-5 py-4">
             {/* Right half (RTL): tagline + CTA, centered */}
-            <div className="flex flex-col items-center text-center gap-3">
+            <div className="flex basis-0 grow max-w-max flex-col items-center text-center gap-3">
               <p className="text-muted font-rubik text-sm">להתחיל ולהתקדם בקליסטניקס באונליין</p>
               <Button variant="primary" size="md" href="/contact">
                 הגשת מועמדות
@@ -85,7 +87,7 @@ export default function Footer() {
         {/* Footer Bottom - Copyright + Links (same container) */}
         <div className="border-t border-[var(--border-subtle)] py-4 sm:py-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-between sm:items-center font-rubik text-xs sm:text-sm text-muted">
           <p>© {new Date().getFullYear()} NUTZ - כל הזכויות שמורות</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 sm:shrink-0">
             <Link href="/privacy" className="hover:text-text-primary transition-colors">
               פרטיות
             </Link>

@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
+import { A11Y_PANEL_ID, useA11yPanel } from '@/components/layout/A11yPanelContext'
 
 const STORAGE_KEY = 'nutz-a11y'
 const FONT_MIN = 90
@@ -29,8 +30,18 @@ function applySettings(s: A11ySettings) {
   html.classList.toggle('a11y-highlight-links', s.highlightLinks)
 }
 
+/** Universal access figure. Also used by the header toggle below md. */
+export function A11yIcon({ className }: { className?: string }) {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <circle cx="12" cy="3.5" r="2" />
+      <path d="M21 7.5c-2.6.9-5.3 1.4-9 1.4S5.6 8.4 3 7.5l.6 2c2 .7 4 1.1 6 1.3v2.2c0 1-.2 2-.7 3.2L7 22l1.9.7 1.8-5h.6l1.8 5L15 22l-1.9-5.6c-.5-1.2-.7-2.2-.7-3.2v-2.2c2-.2 4-.6 6-1.3l.6-2z" />
+    </svg>
+  )
+}
+
 export default function AccessibilityWidget() {
-  const [open, setOpen] = useState(false)
+  const { open, setOpen } = useA11yPanel()
   const [settings, setSettings] = useState<A11ySettings>(DEFAULTS)
 
   // Restore saved settings on mount.
@@ -60,6 +71,42 @@ export default function AccessibilityWidget() {
     })
   }, [])
 
+  // Below md the panel hangs from the header like a dropdown. Its top is the header's real bottom
+  // edge (--header-bottom), re-measured whenever the header resizes (e.g. the text size buttons).
+  const headerObserver = useRef<ResizeObserver | null>(null)
+  const attachPanel = useCallback((panel: HTMLDivElement | null) => {
+    headerObserver.current?.disconnect()
+    headerObserver.current = null
+    const header = document.querySelector('header')
+    if (!panel || !header) return
+    const place = () => panel.style.setProperty('--header-bottom', `${header.getBoundingClientRect().bottom}px`)
+    place()
+    headerObserver.current = new ResizeObserver(place)
+    headerObserver.current.observe(header)
+  }, [])
+
+  // Close and hand focus back to the toggle on screen (header icon below md, round button from md),
+  // so keyboard focus does not drop to the page body.
+  const close = useCallback(() => {
+    setOpen(false)
+    const toggles = document.querySelectorAll<HTMLElement>(`[aria-controls="${A11Y_PANEL_ID}"]`)
+    Array.from(toggles).find((t) => t.getClientRects().length > 0)?.focus()
+  }, [setOpen])
+
+  // Escape closes the panel while focus is inside it or on one of its toggles.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      const el = document.activeElement
+      const inPanel = !!el && !!document.getElementById(A11Y_PANEL_ID)?.contains(el)
+      const onToggle = el?.getAttribute('aria-controls') === A11Y_PANEL_ID
+      if (inPanel || onToggle) close()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, close])
+
   const reset = useCallback(() => {
     applySettings(DEFAULTS)
     setSettings(DEFAULTS)
@@ -72,33 +119,38 @@ export default function AccessibilityWidget() {
 
   return (
     <>
-      {/* Toggle button */}
+      {/* Toggle button, md and up (bottom bar in layout.tsx). Below md the toggle is an icon in
+          Header.tsx, because any fixed spot at the bottom covers the hero h1 at some phone heights. */}
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setOpen(!open)}
         aria-label="פתיחת תפריט נגישות"
         aria-expanded={open}
-        className="pointer-events-auto w-12 h-12 rounded-full bg-gradient-cta text-[#2A1606] shadow-cta flex items-center justify-center hover:brightness-110 transition-all focus:outline-none focus:ring-2 focus:ring-[var(--gold-bright)]"
+        aria-controls={A11Y_PANEL_ID}
+        className="pointer-events-auto max-md:hidden w-12 h-12 rounded-full bg-gradient-cta text-[#2A1606] shadow-cta flex items-center justify-center hover:brightness-110 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-bright)]"
       >
-        {/* Universal access icon */}
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <circle cx="12" cy="3.5" r="2" />
-          <path d="M21 7.5c-2.6.9-5.3 1.4-9 1.4S5.6 8.4 3 7.5l.6 2c2 .7 4 1.1 6 1.3v2.2c0 1-.2 2-.7 3.2L7 22l1.9.7 1.8-5h.6l1.8 5L15 22l-1.9-5.6c-.5-1.2-.7-2.2-.7-3.2v-2.2c2-.2 4-.6 6-1.3l.6-2z" />
-        </svg>
+        <A11yIcon />
       </button>
 
-      {/* Panel */}
+      {/* Panel. From md: above the round button, never taller than the space up to the top of the
+          screen (short landscape phones), scrolling inside. Below md: flush under the header's bottom
+          border, square top corners, left edge (the end edge in RTL) on the header's px-4, in line
+          with the hamburger. It takes focus when opened from the header icon; as a dialog container
+          it gets no focus ring of its own (its controls keep theirs). */}
       {open && (
         <div
+          ref={attachPanel}
+          id={A11Y_PANEL_ID}
+          tabIndex={-1}
           role="dialog"
           aria-label="הגדרות נגישות"
-          className="pointer-events-auto fixed bottom-20 right-6 z-[60] w-72 max-w-[calc(100vw-3rem)] bg-surface border border-[var(--border-mid)] rounded-card shadow-gold p-5 font-rubik text-right"
+          className="pointer-events-auto fixed bottom-20 right-6 max-h-[calc(100svh-5rem-8px)] overflow-y-auto focus-visible:outline-none max-md:bottom-auto max-md:left-4 max-md:right-auto max-md:top-[var(--header-bottom)] max-md:max-h-[calc(100svh-var(--header-bottom)-16px)] max-md:rounded-t-none max-md:border-t-0 z-[60] w-72 max-w-[calc(100vw-3rem)] bg-surface border border-[var(--border-mid)] rounded-card shadow-gold p-5 font-rubik text-right"
         >
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-gold-bright">נגישות</h2>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={close}
               aria-label="סגירת תפריט נגישות"
               className="text-muted hover:text-text-primary transition-colors text-xl leading-none"
             >

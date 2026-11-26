@@ -19,17 +19,34 @@ import { gsap } from '@/lib/gsap'
  * the right: 42% of the width, but never wider than 0.95 x the grid height, so on very wide or
  * short screens the visible part of the 720x1280 photo still runs from the feet (~y88) down past
  * the hands and the top rail of the bars (~y800). object-position 50% 15% keeps both in frame.
+ * Landscape screens from 640px wide (tablets, phones on their side) get the same two columns:
+ * each lg: class is repeated with a [@media(min-width:640px)_and_(orientation:landscape)] variant
+ * (a raw screen in tailwind.config would switch off the max-* variants used here).
  *
- * Mobile (below lg): photo on top, 4:5 but at most 75svh tall, same object-position.
+ * Mobile (below lg otherwise): photo on top, 4:5 but at most 75svh tall and 75svh wide, so the box
+ * is never wider than tall and cover keeps the feet-to-bars window. Same object-position.
  *
  * Outlined NUTZ: its size is in cqw of the text column (the size container), kept in --ghost-fs
- * so the brand row can use the same value. The content block starts 16px below the baseline
- * (the flat bottoms of N, T, Z) at every size, with no runtime measuring: Bebas Neue has ascent
- * 0.95em and descent 0.35em, so at line-height 1 the baseline sits 0.8em below the top of the
- * line box. Brand row min-height = 0.8 x font size - 40px (ghost top) + 16px (space under the
- * letters) - 16px (flex gap) - top padding. A taller row (large
- * a11y text) pushes the content down instead of overlapping it. Leftover height goes below the
- * buttons, not between the blocks.
+ * so the brand row can use the same value. It is also capped by the screen height
+ * (70svh - 9rem, so the cap follows the a11y text size): on short laptop screens the letters
+ * shrink so the buttons stay above the fold, and on landscape phones (844x390, 932x430, 740x360)
+ * the cap drops them to the floor; on taller screens the cqw value is the smaller one. No
+ * breakpoint, so there is no jump.
+ *
+ * The story starts --under-base below the letters' baseline (the flat bottoms of N, T, Z), with
+ * no runtime measuring: Bebas Neue has ascent 0.95em and descent 0.35em, so at line-height 1 the
+ * baseline sits 0.8em below the top of the line box. Brand row min-height = 0.8 x font size
+ * - 8px (ghost top) + --under-base - --g1-gap (the flex gap under the row) - top padding. A
+ * taller row (large a11y text) pushes the content down instead of overlapping the letters.
+ * Leftover height goes below the buttons, not between the blocks.
+ * - Two columns (lg, landscape): 56cqw with a 200px floor, label at the top of the letters,
+ *   story 16px under the baseline, 16px gap.
+ * - One column (phones, portrait tablets): three groups (label + service, story, h1) 28px apart.
+ *   Smaller letters: 48.5cqw (their ink is about three quarters of the content width) with a
+ *   169px floor, the size that fits a two-line service row; story 12px under the baseline. On
+ *   phones the row is bottom aligned, so spare height goes above the label (inside the letters),
+ *   not between the groups. From md (portrait tablets, much larger letters) it is top aligned,
+ *   so the label sits at the top of the letters as on desktop.
  */
 const HEADER_H = 'calc(52px + 2rem + 1px)'
 
@@ -95,7 +112,7 @@ export default function HomeHero({
       style={{ '--header-h': HEADER_H } as CSSProperties}
     >
       <div
-        className="grid grid-cols-[1fr] lg:min-h-[var(--hero-h)] lg:grid-cols-[var(--hero-cols)]"
+        className="grid grid-cols-[1fr] lg:min-h-[var(--hero-h)] lg:grid-cols-[var(--hero-cols)] [@media(min-width:640px)_and_(orientation:landscape)]:min-h-[var(--hero-h)] [@media(min-width:640px)_and_(orientation:landscape)]:grid-cols-[var(--hero-cols)]"
         style={
           {
             '--hero-h': 'clamp(640px, calc(100svh - var(--header-h)), 920px)',
@@ -104,15 +121,18 @@ export default function HomeHero({
         }
       >
         {/* Photo (right in RTL; on top on mobile) */}
-        {/* w-full: with an aspect-ratio and an auto width, the 75svh cap would also narrow the box */}
-        <div className="relative aspect-[4/5] max-h-[75svh] w-full min-w-0 overflow-hidden bg-[#24180d] lg:aspect-auto lg:max-h-none">
+        {/* w-full: with an aspect-ratio and an auto width, the 75svh cap would also narrow the box.
+            max-w-[75svh]: never wider than the height cap, so the box is at least square */}
+        <div className="relative mx-auto aspect-[4/5] max-h-[75svh] w-full min-w-0 max-w-[75svh] overflow-hidden bg-[#24180d] lg:aspect-auto lg:max-h-none lg:max-w-none [@media(min-width:640px)_and_(orientation:landscape)]:aspect-auto [@media(min-width:640px)_and_(orientation:landscape)]:max-h-none [@media(min-width:640px)_and_(orientation:landscape)]:max-w-none">
           <Image
             src="/images/hero/hero-handstand.jpg"
             alt="ליאב ברודש בעמידת ידיים על מקבילים בחוף"
             fill
             priority
             quality={90}
-            sizes="(max-width: 1023px) 100vw, 42vw"
+            // Two columns: 42vw; in landscape below lg the box is at least 640px tall, so cover renders
+            // the 9:16 photo at least 360px wide. One column: 100vw, or 75vh once the 75svh width cap binds.
+            sizes="(min-width: 1024px) 42vw, (min-width: 640px) and (orientation: landscape) max(42vw, 360px), (min-aspect-ratio: 3/4) 75vh, 100vw"
             className="object-cover"
             style={{ objectPosition: '50% 15%' }}
           />
@@ -120,20 +140,20 @@ export default function HomeHero({
 
         {/* Text (left in RTL). Size container for the outlined NUTZ; --ghost-fs resolves its cqw
             in the children, against this column. */}
-        <div className="relative flex min-w-0 flex-col overflow-hidden px-[22px] pb-[36px] pt-[var(--pad-t)] [--ghost-fs:clamp(200px,56cqw,620px)] [--pad-t:36px] [container-type:inline-size] lg:px-[clamp(22px,4vw,52px)] lg:pb-[clamp(40px,5vw,56px)] lg:[--pad-t:clamp(36px,5vw,56px)]">
+        <div className="relative flex min-w-0 flex-col overflow-hidden px-[22px] pb-[36px] pt-[var(--pad-t)] [--ghost-fs:clamp(169px,min(48.5cqw,calc(70svh-9rem)),620px)] [--g1-gap:28px] [--under-base:12px] [--pad-t:36px] [container-type:inline-size] lg:px-[clamp(22px,4vw,52px)] lg:pb-[clamp(40px,5vw,56px)] lg:[--pad-t:clamp(36px,5vw,56px)] lg:[--ghost-fs:clamp(200px,min(56cqw,calc(70svh-9rem)),620px)] lg:[--g1-gap:16px] lg:[--under-base:16px] [@media(min-width:640px)_and_(orientation:landscape)]:px-[clamp(22px,4vw,52px)] [@media(min-width:640px)_and_(orientation:landscape)]:pb-[clamp(40px,5vw,56px)] [@media(min-width:640px)_and_(orientation:landscape)]:[--pad-t:clamp(36px,5vw,56px)] [@media(min-width:640px)_and_(orientation:landscape)]:[--ghost-fs:clamp(200px,min(56cqw,calc(70svh-9rem)),620px)] [@media(min-width:640px)_and_(orientation:landscape)]:[--g1-gap:16px] [@media(min-width:640px)_and_(orientation:landscape)]:[--under-base:16px]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[-18px] top-[-40px] font-bebas leading-none tracking-[0.02em] text-transparent [direction:ltr] [font-size:var(--ghost-fs)]"
+            className="pointer-events-none absolute left-[-18px] top-[-8px] font-bebas leading-none tracking-[0.02em] text-transparent [direction:ltr] [font-size:var(--ghost-fs)]"
             style={{ WebkitTextStroke: '2px rgba(214, 162, 78, 0.22)' }}
           >
             NUTZ
           </div>
 
-          <div className="relative flex w-full max-w-[600px] flex-1 flex-col gap-[16px]">
+          <div className="relative flex w-full max-w-[600px] flex-1 flex-col gap-[var(--g1-gap)]">
             <div
               ref={topRef}
-              className="flex flex-wrap content-start items-baseline gap-[16px]"
-              style={{ minHeight: 'calc(var(--ghost-fs) * 0.8 - 40px - var(--pad-t))' }}
+              className="flex flex-wrap content-end items-baseline gap-x-[16px] gap-y-[4px] md:content-start lg:content-start [@media(min-width:640px)_and_(orientation:landscape)]:content-start"
+              style={{ minHeight: 'calc(var(--ghost-fs) * 0.8 - 8px + var(--under-base) - var(--g1-gap) - var(--pad-t))' }}
             >
               <span className="font-bebas text-[1.375rem] tracking-[0.14em] text-[#d6a24e] [direction:ltr] [unicode-bidi:isolate]">
                 {label}
@@ -144,7 +164,7 @@ export default function HomeHero({
             <div className="flex flex-col gap-[28px]">
               <div
                 ref={storyRef}
-                className="flex flex-col gap-[4px] leading-[1.4] [font-size:clamp(1.125rem,1.8vw,1.375rem)]"
+                className="flex flex-col leading-[1.3] [font-size:clamp(1.125rem,1.8vw,1.375rem)]"
               >
                 <span className="text-[#a8937a]">
                   {story.muted} <b className="font-extrabold text-[#f3c46e]">{story.bold}</b>
@@ -156,7 +176,7 @@ export default function HomeHero({
 
               <h1
                 ref={titleRef}
-                className="m-0 font-black leading-[1.05] text-[#f0dcb0] [font-size:clamp(2.125rem,9vw,2.75rem)] lg:[font-size:clamp(2.125rem,4.4vw,3.375rem)]"
+                className="m-0 font-black leading-[1.05] text-[#f0dcb0] [font-size:clamp(2.125rem,9vw,2.75rem)] lg:[font-size:clamp(2.125rem,4.4vw,3.375rem)] [@media(min-width:640px)_and_(orientation:landscape)]:[font-size:clamp(2.125rem,4.4vw,3.375rem)]"
               >
                 {title.split('\n').map((line, i) => (
                   <Fragment key={i}>

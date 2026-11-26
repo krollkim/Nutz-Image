@@ -39,7 +39,7 @@ export default function About({ mode = 'teaser' }: AboutProps) {
           <>
             {/* Story: the turning point. The full story lives on /about. */}
             <div className="mb-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              <div className="flex justify-center w-72 h-72 mx-auto">
+              <div className="flex justify-center w-full max-w-72 aspect-square mx-auto">
                 <Image
                   src="/images/liav/profile-image.jpeg"
                   alt="ליאב ברודש - פורטרט"

@@ -4,9 +4,32 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Button from '@/components/ui/Button'
+import { A11yIcon } from '@/components/layout/AccessibilityWidget'
+import { A11Y_PANEL_ID, useA11yPanel } from '@/components/layout/A11yPanelContext'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { open: isA11yOpen, setOpen: setA11yOpen } = useA11yPanel()
+
+  // Only one of the two overlays at a time: the a11y panel opening (from either toggle) closes the
+  // menu, and opening the menu closes the panel (in toggleMenu).
+  useEffect(() => {
+    if (isA11yOpen) setIsMenuOpen(false)
+  }, [isA11yOpen])
+
+  const toggleMenu = () => {
+    const next = !isMenuOpen
+    setIsMenuOpen(next)
+    if (next) setA11yOpen(false)
+  }
+
+  // The panel sits at the end of the DOM (bottom bar), so focus moves into it when it is opened
+  // from here; otherwise the next Tab would go to the hamburger.
+  const toggleA11y = () => {
+    const next = !isA11yOpen
+    setA11yOpen(next)
+    if (next) requestAnimationFrame(() => document.getElementById(A11Y_PANEL_ID)?.focus({ preventScroll: true }))
+  }
 
   // Close the mobile menu on Escape.
   useEffect(() => {
@@ -65,17 +88,32 @@ export default function Header() {
           </Button>
         </div>
 
-        {/* Mobile Hamburger */}
-        <button
-          type="button"
-          className="md:hidden text-text-primary text-2xl leading-none"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? 'סגירת תפריט' : 'פתיחת תפריט'}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-menu"
-        >
-          <span aria-hidden="true">{isMenuOpen ? '✕' : '☰'}</span>
-        </button>
+        {/* Mobile: a11y icon + hamburger. RTL, so the icon (right of the hamburger) comes first in
+            the DOM and in Tab order, matching what is seen. Hit area 44px at any text size. */}
+        <div className="flex items-center gap-1 md:hidden">
+          <button
+            type="button"
+            onClick={toggleA11y}
+            aria-label="פתיחת תפריט נגישות"
+            aria-expanded={isA11yOpen}
+            aria-controls={A11Y_PANEL_ID}
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-amber"
+          >
+            <A11yIcon className="h-[1.625rem] w-[1.625rem]" />
+          </button>
+
+          {/* Mobile Hamburger. w-6 (1em of text-2xl) fits both ☰ and ✕, so the swap does not move the icon */}
+          <button
+            type="button"
+            className="w-6 text-text-primary text-2xl leading-none"
+            onClick={toggleMenu}
+            aria-label={isMenuOpen ? 'סגירת תפריט' : 'פתיחת תפריט'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+          >
+            <span aria-hidden="true">{isMenuOpen ? '✕' : '☰'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}

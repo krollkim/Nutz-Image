@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingCTA from '@/components/layout/FloatingCTA'
 import AccessibilityWidget from '@/components/layout/AccessibilityWidget'
+import { A11yPanelProvider } from '@/components/layout/A11yPanelContext'
 import GSAPInit from '@/components/layout/GSAPInit'
 import JsonLd from '@/components/seo/JsonLd'
 import { siteGraph } from '@/lib/schema'
@@ -75,14 +76,19 @@ export default function RootLayout({
       <body className={`${rubik.variable} ${bebasNeue.variable}`}>
         <JsonLd data={siteGraph} />
         <GSAPInit />
-        <Header />
-        {children}
-        <Footer />
-        {/* Bottom action bar — both pinned to the same line, each in its corner (RTL: a11y right, CTA left) */}
-        <div className="fixed inset-x-6 bottom-6 z-[60] flex items-center justify-between pointer-events-none">
-          <AccessibilityWidget />
-          <FloatingCTA />
-        </div>
+        {/* Shares the a11y panel's open state between Header (mobile toggle) and AccessibilityWidget */}
+        <A11yPanelProvider>
+          <Header />
+          {children}
+          <Footer />
+          {/* Bottom action bar: both pinned to the same line, each in its corner (RTL: a11y right, CTA left).
+              Below md the a11y toggle lives in the header: justify-end keeps the CTA on the left and
+              min-h-12 keeps the bar as tall as the hidden 3rem button, so the CTA does not drop. */}
+          <div className="fixed inset-x-6 bottom-6 z-[60] flex items-center justify-between max-md:justify-end max-md:min-h-12 pointer-events-none">
+            <AccessibilityWidget />
+            <FloatingCTA />
+          </div>
+        </A11yPanelProvider>
       </body>
     </html>
   )
