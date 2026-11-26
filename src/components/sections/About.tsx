@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Card from '@/components/ui/Card'
-import DualCTA from '@/components/ui/DualCTA'
+import Button from '@/components/ui/Button'
 import { aboutCopy } from '@/data/copy'
 
 interface AboutProps {
@@ -74,7 +74,12 @@ export default function About({ mode = 'teaser' }: AboutProps) {
               </p>
             </Card>
 
-            <DualCTA secondaryText="הסיפור המלא" secondaryHref="/about" />
+            {/* Text link only: the filled "הגשת מועמדות" is kept for after the results and the end of the page. */}
+            <div className="text-center">
+              <Button variant="link" size="lg" href="/about">
+                הסיפור המלא <span aria-hidden="true">←</span>
+              </Button>
+            </div>
           </>
         ) : (
           <>

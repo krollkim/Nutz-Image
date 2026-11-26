@@ -18,10 +18,14 @@ export default function FAQ({ category = 'all', className = '', showHeading = tr
     ? faqs
     : faqs.filter((faq) => faq.categories.includes(category))
 
+  // The other pages' FAQ blocks sit under a heading of their own; the home one sits between two CTA
+  // sections, so it gets the same section heading as the full list (/faq passes showHeading={false}).
+  const withHeading = showHeading && (category === 'all' || category === 'home')
+
   return (
     <section className={`py-20 ${className || 'bg-bg'}`}>
       <div className="max-w-4xl mx-auto px-4">
-        {category === 'all' && showHeading && (
+        {withHeading && (
           <div className="mb-12">
             <SectionLabel>FAQ</SectionLabel>
             <h2 className="font-rubik text-4xl md:text-5xl font-black text-text-primary mt-4">

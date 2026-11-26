@@ -39,13 +39,20 @@ export default function Home() {
       </ScrollReveal>
       <Method mode="teaser" />
       <Testimonials mode="teaser" />
-      <HowToStart />
+      {/* Default bg here: it now follows Testimonials (bg-surface), and HowToStart below takes the surface band */}
       <ScrollReveal>
-        <FAQ category="home" className="bg-surface" />
+        <FAQ category="home" />
       </ScrollReveal>
-      <ScrollReveal>
-        <ContactForm mode="embedded" />
-      </ScrollReveal>
+      {/* Leads straight into the form: its "הגשת מועמדות" jumps to #apply instead of leaving for /contact */}
+      <HowToStart applyHref="#apply" />
+      {/* Anchor outside ScrollReveal (no transform). scroll-mt = the fixed header (py-4 + 52px logo), so it
+          also holds at 150% text and no strip of the section above shows under the header.
+          tabIndex -1: Next focuses the hash target, so the next Tab goes into the form (no ring on the wrapper). */}
+      <div id="apply" tabIndex={-1} className="scroll-mt-[calc(2rem+52px)] focus-visible:outline-none">
+        <ScrollReveal>
+          <ContactForm mode="embedded" />
+        </ScrollReveal>
+      </div>
     </main>
   )
 }

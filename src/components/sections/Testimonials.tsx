@@ -41,7 +41,7 @@ export default function Testimonials({ mode = 'teaser' }: TestimonialsProps) {
         </StaggerReveal>
 
         {mode === 'teaser' && (
-          <DualCTA secondaryText="עוד תוצאות" secondaryHref="/results" />
+          <DualCTA secondaryText="עוד תוצאות" secondaryHref="/results" secondaryVariant="link" arrow />
         )}
       </div>
     </section>

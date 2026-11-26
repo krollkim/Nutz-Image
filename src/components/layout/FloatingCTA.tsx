@@ -1,51 +1,56 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import Button from '@/components/ui/Button'
 
+/**
+ * Hidden while any of these is in view (two-way, no latch: scrolling back hides it again):
+ * - hero: it has its own CTA;
+ * - site-footer: it has its own CTA;
+ * - apply: the form embedded on the home page, so the pill doesn't cover "שלח מועמדות";
+ * - start-cta: the HowToStart CTA row, whose "הגשת מועמדות" jumps to that form (two identical pills,
+ *   two destinations, otherwise).
+ * Ids missing on a page are skipped.
+ */
+const HIDE_WHILE_VISIBLE = ['hero', 'site-footer', 'apply', 'start-cta']
+
 export default function FloatingCTA() {
-  const [heroVisible, setHeroVisible] = useState(true)
-  const [footerVisible, setFooterVisible] = useState(false)
+  const [isHidden, setIsHidden] = useState(true)
+  // The layout (and this component) stays mounted across client-side navigations, so re-observe on
+  // every route: otherwise the observers keep watching the previous page's elements.
+  const pathname = usePathname()
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = []
-
-    // Two-way logic (no latch): hidden while the Hero is in view, visible once
-    // scrolled below it. The Hero already has its own DualCTA. Tracking live
-    // visibility means scrolling back up to the Hero hides the button again.
-    const hero = document.getElementById('hero')
-    if (hero) {
-      const obs = new IntersectionObserver(
-        ([entry]) => setHeroVisible(entry.isIntersecting),
-        { threshold: 0 }
-      )
-      obs.observe(hero)
-      observers.push(obs)
-    } else {
-      // No Hero on this page → don't keep it hidden.
-      setHeroVisible(false)
+    const targets = HIDE_WHILE_VISIBLE.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    )
+    if (targets.length === 0) {
+      setIsHidden(false)
+      return
     }
 
-    // Hide when the footer enters view (avoid duplicate CTAs).
-    const footer = document.getElementById('site-footer')
-    if (footer) {
-      const obs = new IntersectionObserver(
-        ([entry]) => setFooterVisible(entry.isIntersecting),
-        { threshold: 0 }
-      )
-      obs.observe(footer)
-      observers.push(obs)
-    }
+    const visible = new Set<Element>()
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target)
+          else visible.delete(entry.target)
+        }
+        setIsHidden(visible.size > 0)
+      },
+      { threshold: 0 }
+    )
+    targets.forEach((el) => obs.observe(el))
+    return () => obs.disconnect()
+  }, [pathname])
 
-    return () => observers.forEach((o) => o.disconnect())
-  }, [])
-
-  const isHidden = heroVisible || footerVisible
-
+  // `invisible` lands after the fade (visibility is in the transition), so the hidden pill is neither
+  // tappable nor reachable with Tab. pointer-events-none alone lost to pointer-events-auto in the CSS order.
   return (
     <div
-      className={`pointer-events-auto md:hidden transition-opacity duration-300 ${
-        isHidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      className={`md:hidden transition-[opacity,visibility] duration-300 ${
+        isHidden ? 'opacity-0 invisible' : 'opacity-100 pointer-events-auto'
       }`}
     >
       <Button variant="primary" size="sm" href="/contact" className="px-6 py-2.5 text-base">
