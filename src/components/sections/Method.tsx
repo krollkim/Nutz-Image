@@ -5,8 +5,12 @@ import Card from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
 import StaggerReveal from '@/components/ui/StaggerReveal'
 import ScrollReveal from '@/components/ui/ScrollReveal'
+import LoopVideo from '@/components/ui/LoopVideo'
 import { methodCopy } from '@/data/copy'
 import { rankStages, rankLevelCount, rankingSystem } from '@/data/ranking'
+
+/** The reel in /method's "הדרך לתרגול" block: planche, handstand and front lever on the beach bars. */
+const LIAV_REEL_URL = 'https://www.instagram.com/p/Dffnub7O2QU/'
 
 interface MethodProps {
   mode?: 'teaser' | 'full'
@@ -14,7 +18,7 @@ interface MethodProps {
 
 /*
  * Home teaser: a split section, text + Liav's NUTZ Ranking System on one side, a full-height
- * photo on the other. /method renders the full mode below, unchanged.
+ * photo on the other. /method renders the full mode below.
  *
  * Desktop (lg+): two grid columns, text 55% on the right (RTL start), photo 45% on the left,
  * flush with the screen edge and as tall as the section. The text column's right padding lines
@@ -22,8 +26,9 @@ interface MethodProps {
  * the section, so 100% / 1.1 is half the section width, and (half - 36rem) + 1rem is that
  * container's side offset. It falls back to 1rem when the container is full width.
  *
- * Mobile (below lg): the photo on top, full width, 4:5 but at most 70svh tall. It is also at most
- * 112svh wide (aspect 1.6), so on landscape phones it stays tall enough to hold the figure.
+ * Mobile (below lg): the photo on top, always full width (no side bands), 4:5 but at most 70svh
+ * tall. On landscape phones 70svh would make it wider than 1.6:1 and crop the figure, so the
+ * height cap never goes below 62.5vw (width / 1.6): there it is 1.6:1, taller than the screen.
  *
  * Photo: 1132x2000. The figure (feet to head, parallettes and the sand under them) spans
  * x 220-1040, y 1000-1540. object-position 90% 68% keeps that box in frame for box aspects from
@@ -61,13 +66,13 @@ function withWordBreaks(name: string) {
 function MethodTeaser() {
   return (
     <section className="bg-bg lg:grid lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]">
-      <div className="relative mx-auto aspect-[4/5] max-h-[70svh] w-full max-w-[112svh] overflow-hidden bg-surface lg:col-start-2 lg:row-start-1 lg:mx-0 lg:aspect-auto lg:max-h-none lg:max-w-none">
+      <div className="relative aspect-[4/5] max-h-[max(70svh,62.5vw)] w-full overflow-hidden bg-surface lg:col-start-2 lg:row-start-1 lg:aspect-auto lg:max-h-none">
         <Image
           src="/images/skills/liav-planche-parallettes-sunset.jpg"
           alt="ליאב ברודש בפלאנץ על מקבילונים בחוף בשקיעה"
           fill
-          // lg: the 45% column. Below lg: full width, or 112vh once the width cap binds.
-          sizes="(min-width: 1024px) 45vw, (min-aspect-ratio: 28/25) 112vh, 100vw"
+          // lg: the 45% column. Below lg: always full width.
+          sizes="(min-width: 1024px) 45vw, 100vw"
           className="object-cover photo-grade"
           style={{ objectPosition: '90% 68%' }}
         />
@@ -202,15 +207,28 @@ export default function Method({ mode = 'teaser' }: MethodProps) {
           ))}
         </StaggerReveal>
 
-        <ScrollReveal className="mb-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div className="h-[70vh] max-h-96 md:max-h-[70vh] rounded-card overflow-hidden order-2 md:order-1">
-            <Image
-              src="/images/exrecises/liav-planch.png"
-              alt="ליאב ברודש מבצע תרגיל פלאנץ (Planche) באימון קליסטניקס"
-              width={600}
-              height={400}
-              className="w-full h-full object-cover"
+        {/* Liav's reel, 9:16 with no bars. Mobile: below the text, at most 75svh tall, centred.
+            md+: a column exactly as wide as the video, on the start (right) edge in line with the
+            cards above, and the text right next to it. The video is at most 70vh or 40rem tall, so
+            it doesn't tower over the two lines beside it, and never wider than the text column
+            (50vw - 2rem: half the px-4 container minus half the gap-8). */}
+        <ScrollReveal className="mb-12 grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] gap-8 items-center">
+          <div className="order-2 md:order-1 flex flex-col items-center md:w-[min(70vh*9/16,40rem*9/16,50vw_-_2rem)]">
+            <LoopVideo
+              src="/videos/liav-bars-flow.mp4"
+              poster="/videos/liav-bars-flow-poster.jpg"
+              label="ליאב ברודש מבצע פלאנץ, עמידת ידיים ופרונט לבר על מקבילים בחוף"
+              className="w-full max-w-[calc(75svh*9/16)] md:max-w-none"
             />
+            {/* Same look as <Button variant="link" size="lg">, which can't open a new tab. */}
+            <a
+              href={LIAV_REEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block font-rubik text-lg font-semibold text-amber underline-offset-4 transition-colors duration-200 hover:text-gold-bright hover:underline"
+            >
+              לצפייה באינסטגרם <span aria-hidden="true">←</span>
+            </a>
           </div>
           <div className="order-1 md:order-2">
             <h3 className="font-rubik text-2xl font-bold text-text-primary mb-4">הדרך לתרגול</h3>
