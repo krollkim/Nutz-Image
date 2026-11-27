@@ -21,10 +21,13 @@ export default function FAQ({ category = 'all', className = '', showHeading = tr
   // The other pages' FAQ blocks sit under a heading of their own; the home one sits between two CTA
   // sections, so it gets the same section heading as the full list (/faq passes showHeading={false}).
   const withHeading = showHeading && (category === 'all' || category === 'home')
+  // Home: the container takes the other home sections' width (max-w-6xl) so the heading shares their
+  // right edge; the accordion keeps its 4xl width, starting from that same edge (no mx-auto, RTL).
+  const homeWidth = category === 'home'
 
   return (
     <section className={`py-20 ${className || 'bg-bg'}`}>
-      <div className="max-w-4xl mx-auto px-4">
+      <div className={homeWidth ? 'max-w-6xl mx-auto px-4' : 'max-w-4xl mx-auto px-4'}>
         {withHeading && (
           <div className="mb-12">
             <SectionLabel>FAQ</SectionLabel>
@@ -34,7 +37,7 @@ export default function FAQ({ category = 'all', className = '', showHeading = tr
           </div>
         )}
 
-        <div className="space-y-4">
+        <div className={homeWidth ? 'space-y-4 max-w-4xl' : 'space-y-4'}>
           {filteredFaqs.map((faq, index) => (
             <div key={index} className="border border-[var(--border-subtle)] rounded-card overflow-hidden">
               <button

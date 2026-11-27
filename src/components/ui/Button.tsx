@@ -20,7 +20,8 @@ const variantStyles: Record<ButtonVariant, string> = {
   primary: 'bg-gradient-cta text-[#2A1606] font-semibold rounded-pill shadow-cta hover:brightness-110 hover:-translate-y-0.5',
   secondary: 'border border-[var(--border-strong)] text-cream rounded-pill hover:bg-[rgba(212,162,78,0.08)]',
   ghost: 'text-muted hover:text-text-primary',
-  /** Inline text link: no pill, no background. The label carries the arrow ("... ←"). */
+  /** Inline text link: no pill, no background. Its "←" goes in a separate <span aria-hidden="true">
+   *  (inline in the label, or DualCTA's `arrow` prop), so screen readers don't read it out. */
   link: 'inline-block text-amber font-semibold underline-offset-4 hover:underline hover:text-gold-bright',
 }
 

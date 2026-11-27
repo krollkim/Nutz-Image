@@ -10,10 +10,11 @@ import Button from '@/components/ui/Button'
  * - site-footer: it has its own CTA;
  * - apply: the form embedded on the home page, so the pill doesn't cover "שלח מועמדות";
  * - start-cta: the HowToStart CTA row, whose "הגשת מועמדות" jumps to that form (two identical pills,
- *   two destinations, otherwise).
+ *   two destinations, otherwise);
+ * - results-cta: the home Testimonials CTA row, which has its own "הגשת מועמדות".
  * Ids missing on a page are skipped.
  */
-const HIDE_WHILE_VISIBLE = ['hero', 'site-footer', 'apply', 'start-cta']
+const HIDE_WHILE_VISIBLE = ['hero', 'site-footer', 'apply', 'start-cta', 'results-cta']
 
 export default function FloatingCTA() {
   const [isHidden, setIsHidden] = useState(true)

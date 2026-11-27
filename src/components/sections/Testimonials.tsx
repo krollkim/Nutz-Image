@@ -41,7 +41,10 @@ export default function Testimonials({ mode = 'teaser' }: TestimonialsProps) {
         </StaggerReveal>
 
         {mode === 'teaser' && (
-          <DualCTA secondaryText="עוד תוצאות" secondaryHref="/results" secondaryVariant="link" arrow />
+          // id: FloatingCTA hides its pill while this row (with its own "הגשת מועמדות") is on screen
+          <div id="results-cta">
+            <DualCTA secondaryText="עוד תוצאות" secondaryHref="/results" secondaryVariant="link" arrow />
+          </div>
         )}
       </div>
     </section>
