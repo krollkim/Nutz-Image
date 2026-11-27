@@ -23,8 +23,10 @@ import { gsap } from '@/lib/gsap'
  * each lg: class is repeated with a [@media(min-width:640px)_and_(orientation:landscape)] variant
  * (a raw screen in tailwind.config would switch off the max-* variants used here).
  *
- * Mobile (below lg otherwise): photo on top, 4:5 but at most 75svh tall and 75svh wide, so the box
- * is never wider than tall and cover keeps the feet-to-bars window. Same object-position.
+ * Mobile (below lg otherwise): photo on top, always full width, 4:5 but at most max(75svh, 100vw)
+ * tall. When 75svh is the smaller value (tablets, where Safari's toolbars also shrink svh) the box
+ * goes square instead of narrowing, so there are no side bands and cover keeps the feet-to-bars
+ * window (a square box shows y 84-804 of 1280). Same object-position.
  *
  * Outlined NUTZ: its size is in cqw of the text column (the size container), kept in --ghost-fs
  * so the brand row can use the same value. It is also capped by the screen height
@@ -45,8 +47,10 @@ import { gsap } from '@/lib/gsap'
  *   Smaller letters: 48.5cqw (their ink is about three quarters of the content width) with a
  *   169px floor, the size that fits a two-line service row; story 12px under the baseline. On
  *   phones the row is bottom aligned, so spare height goes above the label (inside the letters),
- *   not between the groups. From md (portrait tablets, much larger letters) it is top aligned,
- *   so the label sits at the top of the letters as on desktop.
+ *   not between the groups. From 600px wide (portrait tablets, the iPad mini's 744 included;
+ *   letters 270px and up) it is top aligned, so the label sits at the top of the letters as on
+ *   desktop instead of sinking toward their baseline. Phones in portrait are all below 600; the
+ *   two-column layouts (lg, landscape from 640) were already top aligned.
  */
 const HEADER_H = 'calc(52px + 2rem + 1px)'
 
@@ -121,9 +125,9 @@ export default function HomeHero({
         }
       >
         {/* Photo (right in RTL; on top on mobile) */}
-        {/* w-full: with an aspect-ratio and an auto width, the 75svh cap would also narrow the box.
-            max-w-[75svh]: never wider than the height cap, so the box is at least square */}
-        <div className="relative mx-auto aspect-[4/5] max-h-[75svh] w-full min-w-0 max-w-[75svh] overflow-hidden bg-[#24180d] lg:aspect-auto lg:max-h-none lg:max-w-none [@media(min-width:640px)_and_(orientation:landscape)]:aspect-auto [@media(min-width:640px)_and_(orientation:landscape)]:max-h-none [@media(min-width:640px)_and_(orientation:landscape)]:max-w-none">
+        {/* w-full: with an aspect-ratio and an auto width, the height cap would also narrow the box.
+            max-h max(75svh, 100vw): never shorter than wide, so the box stays between 4:5 and square */}
+        <div className="relative aspect-[4/5] max-h-[max(75svh,100vw)] w-full min-w-0 overflow-hidden bg-[#24180d] lg:aspect-auto lg:max-h-none [@media(min-width:640px)_and_(orientation:landscape)]:aspect-auto [@media(min-width:640px)_and_(orientation:landscape)]:max-h-none">
           <Image
             src="/images/hero/hero-handstand.jpg"
             alt="ליאב ברודש בעמידת ידיים על מקבילים בחוף"
@@ -131,8 +135,8 @@ export default function HomeHero({
             priority
             quality={90}
             // Two columns: 42vw; in landscape below lg the box is at least 640px tall, so cover renders
-            // the 9:16 photo at least 360px wide. One column: 100vw, or 75vh once the 75svh width cap binds.
-            sizes="(min-width: 1024px) 42vw, (min-width: 640px) and (orientation: landscape) max(42vw, 360px), (min-aspect-ratio: 3/4) 75vh, 100vw"
+            // the 9:16 photo at least 360px wide. One column: always 100vw.
+            sizes="(min-width: 1024px) 42vw, (min-width: 640px) and (orientation: landscape) max(42vw, 360px), 100vw"
             className="object-cover photo-grade"
             style={{ objectPosition: '50% 15%' }}
           />
@@ -152,7 +156,7 @@ export default function HomeHero({
           <div className="relative flex w-full max-w-[600px] flex-1 flex-col gap-[var(--g1-gap)]">
             <div
               ref={topRef}
-              className="flex flex-wrap content-end items-baseline gap-x-[16px] gap-y-[4px] md:content-start lg:content-start [@media(min-width:640px)_and_(orientation:landscape)]:content-start"
+              className="flex flex-wrap content-end items-baseline gap-x-[16px] gap-y-[4px] min-[600px]:content-start"
               style={{ minHeight: 'calc(var(--ghost-fs) * 0.8 - 8px + var(--under-base) - var(--g1-gap) - var(--pad-t))' }}
             >
               <span className="font-bebas text-[1.375rem] tracking-[0.14em] text-[#d6a24e] [direction:ltr] [unicode-bidi:isolate]">

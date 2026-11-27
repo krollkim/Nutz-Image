@@ -18,12 +18,14 @@ export default function ResultsPage() {
       <Hero
         title={resultsCopy.hero.title}
         subtitle={resultsCopy.hero.subtitle}
-        // Same photo as the default (no trainee photo yet). y 15% instead of 25%: at 1280x720 the
-        // top of the hair sat under the fixed header.
+        // Same photo as the default (no trainee photo yet). y 25% keeps the desktop framing (hair
+        // near the top, waistband in frame) and the hair and both fists in frame on every size
+        // checked, where 0-28% works. The tightest are the one-column boxes at their 5:4 cap
+        // (559x400, 560x487, 660x650, 768x1024).
         image={{
           src: '/images/hero/hero-image.JPG',
           alt: 'ליאב ברודש',
-          objectPosition: '50% 15%',
+          objectPosition: '50% 25%',
         }}
       />
       <Testimonials mode="full" />

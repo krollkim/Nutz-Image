@@ -1,19 +1,51 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import Image from 'next/image'
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
 import { gsap } from '@/lib/gsap'
 
+/*
+ * Hero for the inner pages (about, method, results). The home page has its own, HomeHero.tsx.
+ *
+ * Two columns from 560px wide on screens at least 1.15 times as wide as tall (desktops, landscape
+ * tablets, phones on their side): each two-column class carries the
+ * [@media(min-width:560px)_and_(min-aspect-ratio:23/20)] variant. Everything else gets one
+ * column: portrait screens, iPad Pro 13" (1024x1366) included, where a two-column photo column
+ * was 512x1366 and cover cut the subject's sides; and near-square windows (800x790, 1100x1000),
+ * where the photo at its full width and a readable text column do not fit side by side.
+ *
+ * Two columns: the section starts below the fixed header, as in HomeHero, so the whole photo box
+ * is visible (with the photo under the header, a phone on its side lost 85 of its 390px and the
+ * results photo could not get the hair clear of the header). The box is the screen height below
+ * the header (--photo-h) and sticky, so a text column taller than the screen (landscape phones,
+ * large a11y text) scrolls past the photo instead of stretching it. Its width is half the
+ * screen, clamped to 0.68-1.2 times its height, and the minmax() floor keeps it at 0.68 or more:
+ * - 0.68 is the widest photo's ratio (results, 3525x5184), so cover always shows each photo's
+ *   full width and both fists stay in frame;
+ * - at most 1.2, so on wide, short screens the visible height is still 46% of the method photo
+ *   (1098x2000), whose figure takes 36%.
+ * The text column takes the rest. It is a size container, so its content cannot widen it (no
+ * sideways scroll), and the title is capped at 24cqw, so its longest word ("אמיתיות", about
+ * 3.9em) always fits the column. Below lg its side padding is px-6 instead of px-12.
+ *
+ * One column: photo on top, full width and 60vh tall, but at least 80vw tall, so the box is never
+ * wider than 5:4, the shape it already has on portrait iPads (1024x1366 is the tightest fit for
+ * the photos). On phones and portrait tablets 60vh is the larger value; only near-square windows
+ * and phones on their side under 560px wide get the taller box.
+ */
+const HEADER_H = 'calc(52px + 2rem + 1px)'
+
 interface HeroImage {
   src: string
   alt: string
   /**
-   * object-position for the cover crop. Below lg the box is 100vw x 60vh (wider than the
-   * portrait photos, so this picks the y window); from lg it is 50vw x 100vh, and the fixed
-   * header (85px, 92% opaque) covers its top. The x value only matters on tall lg screens
-   * (1024x1366), where the box is narrower than the photo. Defaults to '50% 25%'.
+   * object-position for the cover crop. Defaults to '50% 25%'. A two-column box is never
+   * proportionally narrower than 0.68, and a one-column box only on phones narrower than about
+   * 1:2.45 (where the 60vh box is less than 0.68 times as wide as tall). So for these photos
+   * cover fills the box's width: y picks the visible window and x has no effect. x only counts
+   * in a box narrower than the photo's own ratio.
    */
   objectPosition?: string
 }
@@ -33,7 +65,6 @@ interface HeroProps {
 const DEFAULT_IMAGE: HeroImage = {
   src: '/images/hero/hero-image.JPG',
   alt: 'ליאב ברודש',
-  objectPosition: '50% 25%',
 }
 
 export default function Hero({
@@ -71,29 +102,42 @@ export default function Hero({
   return (
     <section
       id="hero"
-      className="pt-20 lg:pt-0 lg:h-screen"
-      style={{ background: 'var(--gradient-hero)' }}
+      className="pt-20 [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:pt-[var(--header-h)]"
+      style={
+        {
+          background: 'var(--gradient-hero)',
+          '--header-h': HEADER_H,
+          '--photo-h': 'calc(100svh - var(--header-h))',
+          '--hero-cols':
+            'minmax(calc(var(--photo-h) * 0.68), clamp(calc(var(--photo-h) * 0.68), 50%, calc(var(--photo-h) * 1.2))) 1fr',
+        } as CSSProperties
+      }
     >
-      {/* RTL: first child (image) sits right, text sits left on desktop. Mobile: image on top. Full-bleed grid (no max-width) so image touches screen edge. */}
-      <div className="lg:grid lg:grid-cols-2 lg:h-full">
-        {/* Image column (right in RTL) — full-bleed, edge-to-edge */}
-        <div className="relative h-[60vh] lg:h-full w-full">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority
-            // lg starts at 1024px (two columns). There the box is 50vw x 100vh, so on tall screens
-            // (1024x1366) cover is height-bound and draws the photo 100vh x (w/h) wide: 68vh covers
-            // the portrait photos used here (w/h up to 0.68). Below lg cover is width-bound: 100vw.
-            sizes="(min-width: 1024px) max(50vw, 68vh), 100vw"
-            className="object-cover photo-grade"
-            style={{ objectPosition: image.objectPosition ?? '50% 25%' }}
-          />
+      {/* RTL: the first child (photo) sits right in two columns, on top in one. Full bleed (no max-width), so the photo touches the screen edge. */}
+      <div className="[@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:grid [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:min-h-[var(--photo-h)] [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:grid-cols-[var(--hero-cols)]">
+        {/* Photo column (right in RTL), full bleed. The sticky box is a wrapper: next/image fill
+            needs its direct parent relative, absolute or fixed. */}
+        <div className="h-[max(60vh,80vw)] w-full [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:sticky [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:top-[var(--header-h)] [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:h-[var(--photo-h)] [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:self-start">
+          <div className="relative h-full w-full">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              // Cover fills the box's width in both layouts (see the comment above Hero). Two
+              // columns: half the screen, clamped to 0.68-1.2 x (screen height - 85px header). One
+              // column: the full width. The " 50vw" (after a space) also keeps next/image's small
+              // srcset candidates: it trims them by the smallest "Nvw" in sizes, and only reads a
+              // value that follows a space, so one written as max(50vw, ...) was ignored.
+              sizes="(min-width: 560px) and (min-aspect-ratio: 23/20) clamp(calc((100vh - 85px) * 0.68), 50vw, calc((100vh - 85px) * 1.2)), 100vw"
+              className="object-cover photo-grade"
+              style={{ objectPosition: image.objectPosition ?? '50% 25%' }}
+            />
+          </div>
         </div>
 
-        {/* Text column (left in RTL) */}
-        <div className="flex flex-col justify-center text-right px-6 py-10 lg:px-12 lg:py-0">
+        {/* Text column (left in RTL). In two columns a size container, for the title's cqw cap. */}
+        <div className="flex flex-col justify-center text-right px-6 py-10 [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:[container-type:inline-size] [@media(min-width:1024px)_and_(min-aspect-ratio:23/20)]:px-12">
           {label && (
             <div className="mb-6" ref={labelRef}>
               <Badge>{label}</Badge>
@@ -103,7 +147,11 @@ export default function Hero({
             ref={titleRef}
             className={`font-rubik ${titleClassName} font-black text-gold-bright mb-6 whitespace-pre-line text-pretty`}
           >
-            {title}
+            {/* Two columns: at most 24cqw, so the longest word fits the column; 1em (the
+                titleClassName size) wherever that is smaller, as on desktops. */}
+            <span className="block [@media(min-width:560px)_and_(min-aspect-ratio:23/20)]:[font-size:min(1em,24cqw)]">
+              {title}
+            </span>
           </h1>
           <p
             ref={subtitleRef}

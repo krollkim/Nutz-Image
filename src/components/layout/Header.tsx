@@ -54,9 +54,10 @@ export default function Header() {
       className="fixed top-0 w-full border-b border-[var(--border-subtle)] z-50"
       style={{ background: 'rgba(18, 12, 6, 0.92)', backdropFilter: 'blur(12px)' }}
     >
-      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        {/* Logo (Right/RTL) */}
-        <Link href="/" className="flex items-center">
+      {/* 768-989px: a size container, for the nav spacing below (100cqw = the row's content width) */}
+      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between md:max-[989px]:[container-type:inline-size]">
+        {/* Logo (Right/RTL). shrink-0: a crowded row never squeezes it. */}
+        <Link href="/" className="flex shrink-0 items-center">
           <Image
             src="/images/logos/nutz-logo.png"
             alt="NUTZ Logo"
@@ -68,8 +69,15 @@ export default function Header() {
           />
         </Link>
 
-        {/* Desktop Nav (Center) */}
-        <nav className="hidden md:flex gap-8 flex-1 justify-center font-rubik">
+        {/* Desktop Nav (Center). No wrapping: at 150% text "הסיפור שלי" and the CTA used to break
+            into two lines at 770-870px and grow the header from 101 to 121px. In 768-989 the room
+            left after the 46px logo and 25rem of link and CTA text is split six ways, capped at
+            the usual 2rem (--nav-gap): the 4 gaps between links, plus the same amount as padding
+            at both ends, so the first and last links keep that distance from the logo and the
+            CTA. min-w-0: a label that runs a little long spills into that padding instead of
+            squeezing the logo. At 100% text this is always 2rem and the links do not move; at
+            150% it is back to 2rem from 982px, so the hand-off at 990 is seamless. */}
+        <nav className="hidden md:flex gap-8 flex-1 justify-center font-rubik whitespace-nowrap md:max-[989px]:min-w-0 md:max-[989px]:[--nav-gap:min(2rem,calc((100cqw-46px-25rem)/6))] md:max-[989px]:gap-[var(--nav-gap)] md:max-[989px]:px-[var(--nav-gap)]">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -82,7 +90,7 @@ export default function Header() {
         </nav>
 
         {/* CTA Button (Left/RTL) */}
-        <div className="hidden md:block">
+        <div className="hidden md:block shrink-0 whitespace-nowrap">
           <Button variant="primary" size="md" href="/contact">
             להתחיל תהליך
           </Button>

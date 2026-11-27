@@ -23,12 +23,14 @@ export default function MethodPage() {
         label={methodCopy.hero.label}
         title={methodCopy.hero.title}
         subtitle={methodCopy.hero.subtitle}
-        // y 66% keeps the whole balancing figure in frame from 390x844 to 1920x1080 (768x1024 is
-        // the tightest). x 20%: on 1024x1366 the box is narrower than the photo, so keep the head.
+        // y 66% keeps the whole balancing figure in frame from 320x568 to 2560x1440, phones on
+        // their side included; 1024x1366 is the tightest (59-73% works there). x has no effect:
+        // the box is never proportionally narrower than this photo (0.55; that would take a phone
+        // narrower than 1:3).
         image={{
           src: '/images/skills/liav-arm-balance-sunset.jpg',
           alt: 'ליאב ברודש בבאלאנס על הידיים בחוף בשקיעה',
-          objectPosition: '20% 66%',
+          objectPosition: '50% 66%',
         }}
       />
       <Method mode="full" />
