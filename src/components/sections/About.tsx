@@ -111,7 +111,7 @@ export default function About({ mode = 'teaser' }: AboutProps) {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                 {aboutCopy.stats.map((stat, idx) => (
                   <div key={idx}>
-                    <p className="font-bebas text-3xl text-amber">{stat.value}{stat.suffix || ''}</p>
+                    <p className="font-bebas text-3xl text-amber">{stat.value}{stat.suffix}</p>
                     <p className="font-rubik text-sm text-muted">{stat.label}</p>
                   </div>
                 ))}
@@ -121,7 +121,7 @@ export default function About({ mode = 'teaser' }: AboutProps) {
             <Card className="mb-12">
               <h3 className="font-rubik text-2xl font-bold text-text-primary mb-4">תעודות והסמכות</h3>
               <p className="font-rubik text-muted text-base leading-relaxed mb-8">
-                ההסמכה של ליאב חוצה שני עולמות - אימון וטיפול - וזה בדיוק מה שמייחד את השיטה: גם לבנות גוף וגם לשקם אותו. בצד האימון: מאמן כושר אישי, מדריך כושר גופני ובריאות, ומוסמך באימון פונקציונלי, עם 15+ שנות קליסטניקס ורקורד תחרותי (מקום 3 בארץ, 2022). בצד הטיפול: רפואה אלטרנטיבית ועיסוי רפואי בכיר, דיפלומת עיסוי רפואי מוסמך (Moreno World Massage College), עיסוי לימפטי וכוסות רוח, והשתלמות גמישות למאמנים. הטיפולים אינם מוצר נפרד - הם כלי בתוך השיטה.
+                ההסמכה של ליאב חוצה שני עולמות - אימון וטיפול - וזה בדיוק מה שמייחד את השיטה: גם לבנות גוף וגם לשקם אותו. בצד האימון: מאמן כושר אישי, מדריך כושר גופני ובריאות, ומוסמך באימון פונקציונלי, עם 15+ שנות קליסטניקס ורקורד תחרותי של 30+ תחרויות. בצד הטיפול: רפואה אלטרנטיבית ועיסוי רפואי בכיר, דיפלומת עיסוי רפואי מוסמך (Moreno World Massage College), עיסוי לימפטי וכוסות רוח, והשתלמות גמישות למאמנים. הטיפולים אינם מוצר נפרד - הם כלי בתוך השיטה.
               </p>
 
               <div

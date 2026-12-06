@@ -388,8 +388,10 @@ function DetailPanel({ plan }: { plan: Plan }) {
           </ol>
         )}
 
+        {/* Two content-width columns: four features sit 2+2 (a wrapping row left the fourth alone
+            on a second line), and one or two still sit side by side as before. */}
         {plan.features.length > 0 && (
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 xl:gap-x-8 xl:gap-y-3.5">
+          <ul className="grid grid-cols-[repeat(2,minmax(0,max-content))] gap-x-6 gap-y-3 xl:gap-x-8 xl:gap-y-3.5">
             {plan.features.map((feature) => (
               <li key={feature} className="flex items-center gap-2.5 text-[16px] xl:text-[17px]">
                 <CheckIcon size={18} />

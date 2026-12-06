@@ -143,9 +143,16 @@ export default function Hero({
               <Badge>{label}</Badge>
             </div>
           )}
+          {/* Subtitle close under the title. The ink gap is the title's space below its letters
+              (about 0.17em at line-height 1), the margin, and the subtitle's space above its
+              letters (about 6px, text-lg at every size). The margin adds 0.05em and takes the 6px
+              (0.375rem) back, so the gap is about 0.22 of the title size: 16px under a 72px title,
+              11px under a 48px one. This assumes no descender (ק ן ך ף ץ) on the title's last line:
+              one reaches about 2px below the box and would nearly touch the subtitle, so raise the
+              margin for such a title. */}
           <h1
             ref={titleRef}
-            className={`font-rubik ${titleClassName} font-black text-gold-bright mb-6 whitespace-pre-line text-pretty`}
+            className={`font-rubik ${titleClassName} font-black text-gold-bright mb-[calc(0.05em-0.375rem)] whitespace-pre-line text-pretty`}
           >
             {/* Two columns: at most 24cqw, so the longest word fits the column; 1em (the
                 titleClassName size) wherever that is smaller, as on desktops. */}
@@ -153,9 +160,11 @@ export default function Hero({
               {title}
             </span>
           </h1>
+          {/* Inset by a tenth of the default title size (text-5xl md:text-7xl), so its right edge sits
+              a few px inside the heavy title's instead of flush with it or past it. */}
           <p
             ref={subtitleRef}
-            className="font-rubik text-lg text-cream mb-8 max-w-xl"
+            className="font-rubik text-lg text-cream mb-8 max-w-xl ms-[0.3rem] md:ms-[0.45rem]"
           >
             {subtitle}
           </p>
