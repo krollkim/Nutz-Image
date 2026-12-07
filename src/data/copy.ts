@@ -23,7 +23,8 @@ export const homeCopy = {
     { value: 2000, suffix: '+', label: 'אימונים אישיים' },
     { value: 15, suffix: '+', label: 'שנות קליסטניקס' },
   ],
-  // "Who is it for" - one card per audience segment (pillar)
+  // "Who is it for" - one card per audience segment (pillar). link: the matching video testimonial
+  // on /results (the card ids there are the trainee ids).
   audience: {
     label: 'WHO IS IT FOR',
     title: 'למי זה מתאים?',
@@ -31,14 +32,17 @@ export const homeCopy = {
       {
         title: 'מאפס לשליטה',
         text: 'ממתחיל מוחלט שלא התאמן מעולם. כל תהליך נפתח באבחון אישי שממפה את היכולות, החולשות ונקודת הפתיחה שלך - ובונה את התוכנית בדיוק משם.',
+        link: { text: 'צפו בעדות של טמסגן', href: '/results#temesgen' },
       },
       {
         title: 'מתקיעות לפריצה',
         text: 'מתאמן מתקדם או מתחרה שנתקע. גם אתה מתחיל מהשורש, רק מהר יותר: מיישרים קו זריז על הבסיס, ומשם מוסיפים סקילים חדשים ומתמחים בהם.',
+        link: { text: 'צפו בעדות של נדב', href: '/results#nadav' },
       },
       {
         title: 'חזרה מפציעה',
         text: 'סיימת פיזיותרפיה ורוצה לחזור לספורט? התהליך מתחיל איפה שהשיקום נגמר - חזרה הדרגתית לכוח ולשליטה, עם ניהול עומסים ומקסימום בטיחות.',
+        link: { text: 'צפו בעדות של זוהר', href: '/results#zohar' },
       },
     ],
   },

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Rubik:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#D8CBB2}a{color:#F0D9A8;text-decoration:none}a:hover{color:#F0E4CC}</style>
+</helmet>
+<section dir="rtl" lang="he" style="width:3640px;box-sizing:border-box;padding:96px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:112px 80px;font-family:'Rubik',sans-serif">
+  <header style="width:100%;display:flex;flex-direction:column;gap:8px;color:#2A1C0E">
+    <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px">NUTZ CALISTHENICS</span>
+    <h1 style="margin:0;font-size:56px;font-weight:900;line-height:1.1">עדויות וידאו: עמוד הבית ועמוד התוצאות</h1>
+  </header>
+
+  <div id="1a" data-screen-label="1a Home desktop, 3 columns" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1;padding:6px 14px 4px;border-radius:999px;background:#2A1C0E;color:#F0D9A8">1A</span><span style="font-size:24px;font-weight:700;color:#2A1C0E">עמוד הבית, דסקטופ 1440: שלוש עמודות שוות</span></div>
+    <div style="width:1440px;background:#120C06;border-radius:8px;overflow:hidden">
+      <div style="height:72px;display:flex;align-items:center;justify-content:center;color:#9A8868;font-size:15px">סקשן השיטה</div>
+      <div style="background:#2A1C0E;padding:112px 0">
+        <div style="width:1152px;margin:0 auto">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="width:28px;height:3px;border-radius:2px;background:#E07B2D"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;line-height:1;color:#D4A24E;padding-top:2px">RESULTS</span></div>
+          <h2 style="margin:0;font-size:60px;font-weight:900;line-height:1.05;color:#F0E4CC">תוצאות אמיתיות</h2>
+          <div style="margin-top:56px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:48px;align-items:start">
+            <sc-for list="{{ home }}" as="p" hint-placeholder-count="3">
+              <dc-import name="VideoCard" person="{{ p }}" uid="ha-{{ p.id }}" hint-size="100%,760px"></dc-import>
+            </sc-for>
+          </div>
+          <div style="margin-top:64px;display:flex;align-items:center;gap:32px">
+            <a href="/apply" style="display:inline-flex;align-items:center;height:58px;padding:0 40px;border-radius:999px;background:linear-gradient(135deg, #E89B3E, #B85E1A);color:#120C06;font-size:19px;font-weight:800;box-shadow:0 6px 20px rgba(224,123,45,0.25)" style-hover="box-shadow:0 10px 28px rgba(224,123,45,0.4);color:#120C06">הגשת מועמדות</a>
+            <a href="/results" style="font-size:17px;font-weight:600;color:#F0D9A8" style-hover="color:#F0E4CC;text-decoration:underline">עוד תוצאות ←</a>
+          </div>
+        </div>
+      </div>
+      <div style="height:72px;display:flex;align-items:center;justify-content:center;color:#9A8868;font-size:15px">FAQ</div>
+    </div>
+  </div>
+
+  <div id="1b" data-screen-label="1b Home desktop, Oren larger" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1;padding:6px 14px 4px;border-radius:999px;background:#2A1C0E;color:#F0D9A8">1B</span><span style="font-size:24px;font-weight:700;color:#2A1C0E">עמוד הבית, דסקטופ 1440: אורן גדול, שניים לצידו</span></div>
+    <div style="width:1440px;background:#120C06;border-radius:8px;overflow:hidden">
+      <div style="height:72px;display:flex;align-items:center;justify-content:center;color:#9A8868;font-size:15px">סקשן השיטה</div>
+      <div style="background:#2A1C0E;padding:112px 0">
+        <div style="width:1152px;margin:0 auto">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="width:28px;height:3px;border-radius:2px;background:#E07B2D"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;line-height:1;color:#D4A24E;padding-top:2px">RESULTS</span></div>
+          <h2 style="margin:0;font-size:60px;font-weight:900;line-height:1.05;color:#F0E4CC">תוצאות אמיתיות</h2>
+          <div style="margin-top:56px;display:grid;grid-template-columns:440px minmax(0, 1fr) minmax(0, 1fr);gap:44px;align-items:end">
+            <dc-import name="VideoCard" person="{{ oren }}" uid="hb-oren" hint-size="100%,960px"></dc-import>
+            <sc-for list="{{ homeRest }}" as="p" hint-placeholder-count="2">
+              <dc-import name="VideoCard" person="{{ p }}" uid="hb-{{ p.id }}" hint-size="100%,700px"></dc-import>
+            </sc-for>
+          </div>
+          <div style="margin-top:64px;display:flex;align-items:center;gap:32px">
+            <a href="/apply" style="display:inline-flex;align-items:center;height:58px;padding:0 40px;border-radius:999px;background:linear-gradient(135deg, #E89B3E, #B85E1A);color:#120C06;font-size:19px;font-weight:800;box-shadow:0 6px 20px rgba(224,123,45,0.25)" style-hover="box-shadow:0 10px 28px rgba(224,123,45,0.4);color:#120C06">הגשת מועמדות</a>
+            <a href="/results" style="font-size:17px;font-weight:600;color:#F0D9A8" style-hover="color:#F0E4CC;text-decoration:underline">עוד תוצאות ←</a>
+          </div>
+        </div>
+      </div>
+      <div style="height:72px;display:flex;align-items:center;justify-content:center;color:#9A8868;font-size:15px">FAQ</div>
+    </div>
+  </div>
+
+  <div id="1c" data-screen-label="1c Home mobile" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1;padding:6px 14px 4px;border-radius:999px;background:#2A1C0E;color:#F0D9A8">1C</span><span style="font-size:24px;font-weight:700;color:#2A1C0E">עמוד הבית, מובייל 390</span></div>
+    <div style="width:390px;background:#120C06;border-radius:8px;overflow:hidden">
+      <div style="height:56px;display:flex;align-items:center;justify-content:center;color:#9A8868;font-size:14px">סקשן השיטה</div>
+      <div style="background:#2A1C0E;padding:72px 0">
+        <div style="padding:0 20px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:24px;height:3px;border-radius:2px;background:#E07B2D"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;line-height:1;color:#D4A24E;padding-top:2px">RESULTS</span></div>
+          <h2 style="margin:0;font-size:40px;font-weight:900;line-height:1.05;color:#F0E4CC">תוצאות אמיתיות</h2>
+        </div>
+        <div role="list" aria-label="עדויות וידאו" style="margin-top:36px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:0 20px 4px;scrollbar-width:none;overscroll-behavior-x:contain">
+          <sc-for list="{{ home }}" as="p" hint-placeholder-count="3">
+            <div role="listitem" style="flex:0 0 264px;scroll-snap-align:start">
+              <dc-import name="VideoCard" person="{{ p }}" uid="hm-{{ p.id }}" hint-size="264px,620px"></dc-import>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:44px;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:20px">
+          <a href="/apply" style="width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;background:linear-gradient(135deg, #E89B3E, #B85E1A);color:#120C06;font-size:19px;font-weight:800;box-shadow:0 6px 20px rgba(224,123,45,0.25)">הגשת מועמדות</a>
+          <a href="/results" style="font-size:17px;font-weight:600;color:#F0D9A8;padding:10px">עוד תוצאות ←</a>
+        </div>
+      </div>
+      <div style="height:56px;display:flex;align-items:center;justify-content:center;color:#9A8868;font-size:14px">FAQ</div>
+    </div>
+  </div>
+
+  <div id="1d" data-screen-label="1d Results desktop" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1;padding:6px 14px 4px;border-radius:999px;background:#2A1C0E;color:#F0D9A8">1D</span><span style="font-size:24px;font-weight:700;color:#2A1C0E">עמוד /results, דסקטופ 1440</span></div>
+    <div style="width:1440px;background:#120C06;border-radius:8px;overflow:hidden">
+      <div style="width:1152px;margin:0 auto;padding:96px 0 0">
+        <div style="height:200px;border:1px dashed rgba(212,162,78,0.25);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#9A8868;font-size:16px">Hero קיים: כותרת ותת כותרת</div>
+      </div>
+      <div style="width:1152px;margin:72px auto 0;box-sizing:border-box;padding:40px;border-radius:16px;border:1px solid rgba(212,162,78,0.15);background:linear-gradient(160deg, rgba(58,36,16,0.6), rgba(26,18,8,0.4));display:grid;grid-template-columns:380px minmax(0, 1fr);gap:64px;align-items:center">
+        <dc-import name="VideoCard" person="{{ oren }}" uid="rd-oren" meta="none" hint-size="380px,676px"></dc-import>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:560px">
+          <span style="display:inline-flex;padding:4px 12px;border-radius:999px;border:1px dashed rgba(154,136,104,0.55);color:#9A8868;font-size:14px;font-weight:500">קטגוריה תיקבע</span>
+          <h2 style="margin:0;font-size:72px;font-weight:900;line-height:1;color:#F0E4CC">אורן</h2>
+          <p style="margin:0;font-size:30px;font-weight:700;line-height:1.3;color:#9A8868">כותרת העדות של אורן</p>
+          <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+            <span aria-hidden="true" style="font-size:64px;font-weight:900;line-height:0.6;color:#D4A24E;height:30px">״</span>
+            <p style="margin:0;font-size:22px;line-height:1.6;color:#E8DCC4;text-wrap:pretty">ציטוט קצר מתוך העדות של אורן יופיע כאן, שניים או שלושה משפטים במילים שלו.</p>
+          </div>
+          <p style="margin:8px 0 0;font-size:15px;color:#9A8868">משך התהליך יתעדכן</p>
+        </div>
+      </div>
+      <div style="width:1152px;margin:96px auto 0">
+        <sc-if value="{{ showFilters }}" hint-placeholder-val="{{ true }}">
+          <div role="group" aria-label="סינון לפי מסלול" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px">
+            <sc-for list="{{ chipsD }}" as="c" hint-placeholder-count="4">
+              <sc-if value="{{ c.active }}" hint-placeholder-val="{{ false }}">
+                <button type="button" aria-pressed="true" onClick="{{ c.onClick }}" style="height:44px;padding:0 22px;border-radius:999px;background:rgba(212,162,78,0.16);border:1px solid #D4A24E;color:#F0D9A8;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer" style-focus="outline:2px solid #F0D9A8;outline-offset:3px">{{ c.label }}</button>
+              </sc-if>
+              <sc-if value="{{ c.inactive }}" hint-placeholder-val="{{ true }}">
+                <button type="button" aria-pressed="false" onClick="{{ c.onClick }}" style="height:44px;padding:0 22px;border-radius:999px;background:transparent;border:1px solid rgba(212,162,78,0.25);color:#E8DCC4;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer" style-hover="border-color:rgba(212,162,78,0.6);background:rgba(58,36,16,0.5)" style-focus="outline:2px solid #F0D9A8;outline-offset:3px">{{ c.label }}</button>
+              </sc-if>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:56px 32px;align-items:start">
+          <sc-for list="{{ gridD }}" as="p" hint-placeholder-count="7">
+            <dc-import name="VideoCard" person="{{ p }}" uid="rdg-{{ p.id }}" show-quote="{{ p.hasQuote }}" hint-size="100%,640px"></dc-import>
+          </sc-for>
+        </div>
+      </div>
+      <div style="width:1152px;margin:120px auto 0">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="width:28px;height:3px;border-radius:2px;background:#E07B2D"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;line-height:1;color:#D4A24E;padding-top:2px">TESTIMONIALS</span></div>
+        <h2 style="margin:0;font-size:48px;font-weight:900;line-height:1.1;color:#F0E4CC">במילים שלהם</h2>
+        <div style="margin-top:40px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:32px">
+          <sc-for list="{{ written }}" as="w" hint-placeholder-count="3">
+            <figure style="margin:0;padding:32px;border-radius:16px;border:1px solid rgba(212,162,78,0.15);background:linear-gradient(160deg, rgba(58,36,16,0.6), rgba(26,18,8,0.4));display:flex;flex-direction:column;gap:20px">
+              <span aria-hidden="true" style="font-size:56px;font-weight:900;line-height:0.6;height:24px;color:#D4A24E">״</span>
+              <blockquote style="margin:0;font-size:18px;line-height:1.7;color:#E8DCC4;text-wrap:pretty">{{ w.text }}</blockquote>
+              <figcaption style="margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px"><span style="font-size:18px;font-weight:900;color:#F0E4CC">{{ w.name }}</span><span style="padding:3px 10px;border-radius:999px;border:1px dashed rgba(154,136,104,0.55);color:#9A8868;font-size:13px">{{ w.pillar }}</span></figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </div>
+      <div style="width:1152px;margin:120px auto 0">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="width:28px;height:3px;border-radius:2px;background:#E07B2D"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;line-height:1;color:#D4A24E;padding-top:2px">GOOGLE REVIEWS</span></div>
+        <h2 style="margin:0;font-size:48px;font-weight:900;line-height:1.1;color:#F0E4CC">ביקורות בגוגל</h2>
+        <div style="margin-top:40px;padding:32px;border-radius:16px;border:1px dashed rgba(212,162,78,0.25);display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:24px;position:relative">
+          <sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="3">
+            <div style="padding:24px;border-radius:12px;background:rgba(58,36,16,0.35);display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:999px;background:rgba(240,228,204,0.08)"></span><span style="width:120px;height:12px;border-radius:6px;background:rgba(240,228,204,0.1)"></span></div>
+              <span style="width:100%;height:10px;border-radius:5px;background:rgba(240,228,204,0.07)"></span>
+              <span style="width:86%;height:10px;border-radius:5px;background:rgba(240,228,204,0.07)"></span>
+              <span style="width:60%;height:10px;border-radius:5px;background:rgba(240,228,204,0.07)"></span>
+            </div>
+          </sc-for>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="padding:8px 18px;border-radius:999px;background:#120C06;color:#9A8868;font-size:15px">מקום שמור לווידג׳ט ביקורות גוגל</span></div>
+        </div>
+      </div>
+      <div style="margin-top:120px;background:#2A1C0E;padding:96px 0;display:flex;flex-direction:column;align-items:center;gap:32px">
+        <h2 style="margin:0;font-size:52px;font-weight:900;line-height:1.1;color:#F0E4CC">רוצה להיות הסיפור הבא?</h2>
+        <a href="/apply" style="display:inline-flex;align-items:center;height:58px;padding:0 44px;border-radius:999px;background:linear-gradient(135deg, #E89B3E, #B85E1A);color:#120C06;font-size:19px;font-weight:800;box-shadow:0 6px 20px rgba(224,123,45,0.25)" style-hover="box-shadow:0 10px 28px rgba(224,123,45,0.4);color:#120C06">הגשת מועמדות</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="1e" data-screen-label="1e Results mobile" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1;padding:6px 14px 4px;border-radius:999px;background:#2A1C0E;color:#F0D9A8">1E</span><span style="font-size:24px;font-weight:700;color:#2A1C0E">עמוד /results, מובייל 390</span></div>
+    <div style="width:390px;background:#120C06;border-radius:8px;overflow:hidden">
+      <div style="padding:56px 20px 0">
+        <div style="height:150px;border:1px dashed rgba(212,162,78,0.25);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#9A8868;font-size:14px">Hero קיים</div>
+      </div>
+      <div style="margin:40px 20px 0;padding:16px 16px 24px;border-radius:16px;border:1px solid rgba(212,162,78,0.15);background:linear-gradient(160deg, rgba(58,36,16,0.6), rgba(26,18,8,0.4))">
+        <dc-import name="VideoCard" person="{{ orenFeatured }}" uid="rm-oren" show-quote="{{ true }}" hint-size="100%,760px"></dc-import>
+      </div>
+      <sc-if value="{{ mobileGrid }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:56px">
+          <sc-if value="{{ showFilters }}" hint-placeholder-val="{{ true }}">
+            <div role="group" aria-label="סינון לפי מסלול" style="display:flex;gap:8px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none;margin-bottom:28px">
+              <sc-for list="{{ chipsM }}" as="c" hint-placeholder-count="4">
+                <sc-if value="{{ c.active }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" aria-pressed="true" onClick="{{ c.onClick }}" style="flex:none;height:44px;padding:0 18px;border-radius:999px;background:rgba(212,162,78,0.16);border:1px solid #D4A24E;color:#F0D9A8;font-family:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer" style-focus="outline:2px solid #F0D9A8;outline-offset:2px">{{ c.label }}</button>
+                </sc-if>
+                <sc-if value="{{ c.inactive }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" aria-pressed="false" onClick="{{ c.onClick }}" style="flex:none;height:44px;padding:0 18px;border-radius:999px;background:transparent;border:1px solid rgba(212,162,78,0.25);color:#E8DCC4;font-family:inherit;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer" style-focus="outline:2px solid #F0D9A8;outline-offset:2px">{{ c.label }}</button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </sc-if>
+          <div style="padding:0 20px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:36px 16px;align-items:start">
+            <sc-for list="{{ gridM }}" as="p" hint-placeholder-count="7">
+              <dc-import name="VideoCard" person="{{ p }}" uid="rmg-{{ p.id }}" show-quote="{{ p.hasQuote }}" hint-size="100%,440px"></dc-import>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ mobileSwipe }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:56px;display:flex;flex-direction:column;gap:48px">
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+            <div>
+              <h3 style="margin:0 20px 16px;font-size:22px;font-weight:900;color:#F0E4CC">{{ r.title }}</h3>
+              <div role="list" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:0 20px 4px;scrollbar-width:none">
+                <sc-for list="{{ r.items }}" as="p" hint-placeholder-count="2">
+                  <div role="listitem" style="flex:0 0 220px;scroll-snap-align:start">
+                    <dc-import name="VideoCard" person="{{ p }}" uid="rms-{{ p.id }}" show-quote="{{ p.hasQuote }}" hint-size="220px,520px"></dc-import>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="margin:88px 20px 0">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:24px;height:3px;border-radius:2px;background:#E07B2D"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;line-height:1;color:#D4A24E;padding-top:2px">TESTIMONIALS</span></div>
+        <h2 style="margin:0;font-size:34px;font-weight:900;line-height:1.1;color:#F0E4CC">במילים שלהם</h2>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:16px">
+          <sc-for list="{{ written }}" as="w" hint-placeholder-count="3">
+            <figure style="margin:0;padding:24px;border-radius:16px;border:1px solid rgba(212,162,78,0.15);background:linear-gradient(160deg, rgba(58,36,16,0.6), rgba(26,18,8,0.4));display:flex;flex-direction:column;gap:14px">
+              <blockquote style="margin:0;font-size:17px;line-height:1.7;color:#E8DCC4">״{{ w.text }}״</blockquote>
+              <figcaption style="display:flex;align-items:center;flex-wrap:wrap;gap:10px"><span style="font-size:17px;font-weight:900;color:#F0E4CC">{{ w.name }}</span><span style="padding:3px 10px;border-radius:999px;border:1px dashed rgba(154,136,104,0.55);color:#9A8868;font-size:13px">{{ w.pillar }}</span></figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </div>
+      <div style="margin:88px 20px 0">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:24px;height:3px;border-radius:2px;background:#E07B2D"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;line-height:1;color:#D4A24E;padding-top:2px">GOOGLE REVIEWS</span></div>
+        <h2 style="margin:0;font-size:34px;font-weight:900;line-height:1.1;color:#F0E4CC">ביקורות בגוגל</h2>
+        <div style="margin-top:28px;height:180px;border-radius:16px;border:1px dashed rgba(212,162,78,0.25);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#9A8868;font-size:15px">מקום שמור לווידג׳ט ביקורות גוגל</div>
+      </div>
+      <div style="margin-top:88px;background:#2A1C0E;padding:64px 20px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
+        <h2 style="margin:0;font-size:34px;font-weight:900;line-height:1.15;color:#F0E4CC">רוצה להיות הסיפור הבא?</h2>
+        <a href="/apply" style="width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;background:linear-gradient(135deg, #E89B3E, #B85E1A);color:#120C06;font-size:19px;font-weight:800;box-shadow:0 6px 20px rgba(224,123,45,0.25)">הגשת מועמדות</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="1f" data-screen-label="1f Player states" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1;padding:6px 14px 4px;border-radius:999px;background:#2A1C0E;color:#F0D9A8">1F</span><span style="font-size:24px;font-weight:700;color:#2A1C0E">מצבי הנגן</span></div>
+    <div style="width:1440px;box-sizing:border-box;background:#2A1C0E;border-radius:8px;padding:64px;display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:40px;align-items:start">
+      <sc-for list="{{ states }}" as="s" hint-placeholder-count="5">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;line-height:1;color:#D4A24E">{{ s.label }}</span><span style="font-size:14px;line-height:1.5;color:#9A8868">{{ s.note }}</span></div>
+          <dc-import name="VideoCard" person="{{ nadav }}" uid="st-{{ s.key }}" demo-state="{{ s.key }}" hint-size="100%,560px"></dc-import>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="1g" data-screen-label="1g Pillar card links" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1;padding:6px 14px 4px;border-radius:999px;background:#2A1C0E;color:#F0D9A8">1G</span><span style="font-size:24px;font-weight:700;color:#2A1C0E">אופציונלי: קישור לעדות בכרטיסי ״למי זה מתאים?״</span></div>
+    <div style="width:1440px;box-sizing:border-box;background:#120C06;border-radius:8px;padding:96px 144px">
+      <h2 style="margin:0;font-size:48px;font-weight:900;line-height:1.1;color:#F0E4CC">למי זה מתאים?</h2>
+      <div style="margin-top:40px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:32px">
+        <sc-for list="{{ pillarCards }}" as="c" hint-placeholder-count="3">
+          <div style="padding:32px;border-radius:16px;border:1px solid rgba(212,162,78,0.15);background:linear-gradient(160deg, rgba(58,36,16,0.6), rgba(26,18,8,0.4));display:flex;flex-direction:column;gap:14px">
+            <h3 style="margin:0;font-size:26px;font-weight:900;color:#F0E4CC">{{ c.title }}</h3>
+            <span style="width:100%;height:10px;border-radius:5px;background:rgba(240,228,204,0.07)"></span>
+            <span style="width:80%;height:10px;border-radius:5px;background:rgba(240,228,204,0.07)"></span>
+            <a href="{{ c.href }}" style="margin-top:12px;align-self:flex-start;padding:6px 0;font-size:16px;font-weight:600;color:#D4A24E" style-hover="color:#F0D9A8;text-decoration:underline">{{ c.link }}</a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;mobileResults&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;grid&quot;,&quot;swipe&quot;],&quot;default&quot;:&quot;grid&quot;,&quot;tsType&quot;:&quot;'grid'|'swipe'&quot;,&quot;section&quot;:&quot;Results mobile&quot;},&quot;showFilters&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Results&quot;}}">
+class Component extends DCLogic {
+  state = { fD: 'all', fM: 'all' };
+
+  people() {
+    return [
+      { id: 'oren', name: 'אורן', pillar: null, headline: null, process: null, length: null, shot: false },
+      { id: 'nadav', name: 'נדב', pillar: 'מתקיעות לפריצה', headline: 'ממקום אחרון למקום ראשון', process: 'תהליך של שנה', length: '0:41', shot: true },
+      { id: 'temesgen', name: 'טמסגן', pillar: 'מאפס לשליטה', headline: 'מאפס מתח ומקבילים לסטים של 4-5, תוך 90 יום', process: '3 חודשים + המשך לחצי שנה', length: null, shot: false, hasQuote: true,
+        quote: 'כאן תופיע העדות הכתובה של טמסגן, כפי שהיא מופיעה היום בעמוד הבית. היא מוצגת יחד עם הסרטון שלו ולא בנפרד, כדי שלא יופיע פעמיים בעמוד.' },
+      { id: 'eden', name: 'עדן', pillar: 'מאפס לשליטה', headline: 'מאגוז שבור לאתלט קליסטניקס', process: 'תהליך של שנה+', length: null, shot: false, hasQuote: true,
+        quote: 'כאן תופיע העדות הכתובה של עדן, כפי שהיא מופיעה היום בעמוד הבית. היא מוצגת יחד עם הסרטון שלו ולא בנפרד, כדי שלא יופיע פעמיים בעמוד.' },
+      { id: 'zohar', name: 'זוהר', pillar: 'חזרה מפציעה', headline: null, process: null, length: '0:30', shot: true },
+      { id: 'ilai', name: 'אילאי', pillar: 'מאפס לשליטה', headline: 'התמיד והיה עקבי לאורך כל התהליך', process: null, length: '0:53', shot: true },
+      { id: 'gal', name: 'גל', pillar: 'מתקיעות לפריצה', headline: 'התאמן ולמד עם ליאב יותר משנתיים', process: 'שנתיים+', length: '0:57', shot: true },
+      { id: 'michael', name: 'מיכאל', pillar: null, headline: null, process: null, length: '0:55', shot: true },
+    ];
+  }
+
+  setFilter(which, key) {
+    window.dispatchEvent(new CustomEvent('nutz-reset', { detail: which === 'fD' ? 'rdg-' : 'rmg-' }));
+    this.setState({ [which]: key });
+  }
+
+  renderVals() {
+    const all = this.people();
+    const by = Object.fromEntries(all.map(p => [p.id, p]));
+    const rest = all.filter(p => p.id !== 'oren');
+    const pillars = [
+      { key: 'all', label: 'הכל' },
+      { key: 'מאפס לשליטה', label: 'מאפס לשליטה' },
+      { key: 'מתקיעות לפריצה', label: 'מתקיעות לפריצה' },
+      { key: 'חזרה מפציעה', label: 'חזרה מפציעה' },
+    ];
+    const chips = (which) => pillars.map(c => ({
+      ...c, active: this.state[which] === c.key, inactive: this.state[which] !== c.key,
+      onClick: () => this.setFilter(which, c.key),
+    }));
+    const filt = (f) => f === 'all' ? rest : rest.filter(p => p.pillar === f);
+    const swipe = this.props.mobileResults === 'swipe';
+    const showFilters = this.props.showFilters ?? true;
+
+    return {
+      oren: by.oren,
+      orenFeatured: { ...by.oren, quote: 'ציטוט קצר מתוך העדות של אורן יופיע כאן, שניים או שלושה משפטים במילים שלו.' },
+      nadav: by.nadav,
+      home: [by.oren, by.nadav, by.temesgen],
+      homeRest: [by.nadav, by.temesgen],
+      showFilters,
+      chipsD: chips('fD'), chipsM: chips('fM'),
+      gridD: showFilters ? filt(this.state.fD) : rest,
+      gridM: showFilters ? filt(this.state.fM) : rest,
+      mobileGrid: !swipe, mobileSwipe: swipe,
+      rows: [
+        ...pillars.slice(1).map(c => ({ title: c.label, items: rest.filter(p => p.pillar === c.key) })),
+        { title: 'עוד עדויות', items: rest.filter(p => !p.pillar) },
+      ],
+      written: [1, 2, 3].map(i => ({ text: 'טקסט העדות הכתובה יופיע כאן. עדויות של מתאמנים שיש להם גם סרטון מוצגות בכרטיס הווידאו שלהם.', name: 'שם המתאמן', pillar: 'מסלול' })),
+      skeletons: [1, 2, 3],
+      states: [
+        { key: 'idle', label: 'IDLE', note: 'פוסטר, כפתור ניגון, אורך הסרטון' },
+        { key: 'hover', label: 'HOVER / FOCUS', note: 'הכפתור גדל, טבעת פוקוס במקלדת' },
+        { key: 'playing', label: 'PLAYING', note: 'השהיה, השתקה, כתוביות, התקדמות' },
+        { key: 'paused', label: 'PAUSED', note: 'הפקדים נשארים, כפתור המשך' },
+        { key: 'ended', label: 'ENDED', note: 'חזרה לפוסטר עם צפייה חוזרת' },
+      ],
+      pillarCards: [
+        { title: 'מאפס לשליטה', link: 'צפו בעדות של טמסגן ←', href: '/results#temesgen' },
+        { title: 'מתקיעות לפריצה', link: 'צפו בעדות של נדב ←', href: '/results#nadav' },
+        { title: 'חזרה מפציעה', link: 'צפו בעדות של זוהר ←', href: '/results#zohar' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
